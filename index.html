@@ -17,16 +17,21 @@
       --text: #0f172a;
       --text-muted: #64748b;
       --primary: #4f46e5;
+      --primary-hover: #4338ca;
       --primary-soft: #eef2ff;
       --primary-border: #c7d2fe;
       --success: #059669;
       --success-soft: #ecfdf5;
+      --success-border: #a7f3d0;
       --danger: #dc2626;
       --danger-soft: #fef2f2;
+      --danger-border: #fecaca;
       --warning: #d97706;
       --warning-soft: #fffbeb;
+      --warning-border: #fde68a;
       --info: #0284c7;
       --info-soft: #f0f9ff;
+      --info-border: #bae6fd;
       --radius-sm: 8px;
       --radius-md: 12px;
       --radius-lg: 16px;
@@ -53,15 +58,16 @@
     .app-shell {
       max-width: 1440px;
       margin: 0 auto;
-      padding: 20px 16px 48px;
+      padding: 18px 14px 56px;
       display: flex;
       flex-direction: column;
-      gap: 18px;
+      gap: 16px;
     }
 
     @media (min-width: 640px) {
       .app-shell {
-        padding: 24px 24px 56px;
+        padding: 24px 24px 64px;
+        gap: 18px;
       }
     }
 
@@ -74,12 +80,12 @@
 
     /* Header */
     .header {
-      padding: 20px 22px;
+      padding: 18px 22px;
       display: flex;
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 16px;
+      gap: 14px;
     }
 
     .header-left {
@@ -104,8 +110,9 @@
     .title {
       margin: 0;
       font-size: 20px;
-      font-weight: 700;
+      font-weight: 800;
       letter-spacing: -0.02em;
+      color: var(--text);
     }
 
     .subtitle {
@@ -118,7 +125,7 @@
       display: flex;
       flex-wrap: wrap;
       align-items: center;
-      gap: 10px;
+      gap: 8px;
     }
 
     .ref-pill {
@@ -129,21 +136,23 @@
       border: 1px solid var(--border);
       padding: 7px 12px;
       border-radius: 999px;
+      white-space: nowrap;
     }
 
     .btn {
       display: inline-flex;
       align-items: center;
       justify-content: center;
-      gap: 7px;
-      padding: 8px 14px;
+      gap: 6px;
+      padding: 8px 13px;
       border-radius: var(--radius-md);
       border: 1px solid var(--border);
       background: var(--surface);
       color: var(--text);
-      font-size: 13px;
+      font-size: 12.5px;
       font-weight: 600;
       cursor: pointer;
+      white-space: nowrap;
       transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
     }
 
@@ -163,11 +172,28 @@
     }
 
     .btn-primary:hover {
-      background: #4338ca;
-      border-color: #4338ca;
+      background: var(--primary-hover);
+      border-color: var(--primary-hover);
     }
 
-    /* Quick Toggle Bar */
+    .btn-success {
+      background: var(--success);
+      border-color: var(--success);
+      color: #fff;
+    }
+
+    .btn-success:hover {
+      background: #047857;
+      border-color: #047857;
+    }
+
+    .btn-sm {
+      padding: 6px 10px;
+      font-size: 12px;
+      border-radius: var(--radius-sm);
+    }
+
+    /* Quick Toggle Group */
     .quick-toggle-group {
       display: inline-flex;
       background: var(--surface-subtle);
@@ -181,12 +207,13 @@
       border: none;
       background: transparent;
       color: var(--text-muted);
-      font-size: 12.5px;
+      font-size: 12px;
       font-weight: 600;
-      padding: 6px 12px;
+      padding: 6px 11px;
       border-radius: var(--radius-sm);
       cursor: pointer;
       transition: all 0.15s ease;
+      white-space: nowrap;
     }
 
     .toggle-btn.active {
@@ -195,7 +222,106 @@
       box-shadow: var(--shadow-sm);
     }
 
-    /* Filters */
+    /* Renewal Date Range Banner */
+    .renewal-bar {
+      padding: 16px 20px;
+      background: linear-gradient(135deg, #eef2ff 0%, #f0f9ff 100%);
+      border: 1px solid var(--primary-border);
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    .renewal-bar-top {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .renewal-title {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-size: 14px;
+      font-weight: 700;
+      color: #1e1b4b;
+    }
+
+    .renewal-badge {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 12px;
+      font-weight: 700;
+      background: #fff;
+      color: var(--primary);
+      border: 1px solid var(--primary-border);
+    }
+
+    .renewal-controls {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      gap: 12px;
+    }
+
+    .date-field {
+      display: flex;
+      flex-direction: column;
+      gap: 4px;
+    }
+
+    .date-input {
+      height: 36px;
+      padding: 0 10px;
+      border: 1px solid var(--primary-border);
+      border-radius: var(--radius-sm);
+      background: #fff;
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      outline: none;
+    }
+
+    .date-input:focus {
+      border-color: var(--primary);
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    .presets-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .preset-btn {
+      border: 1px solid var(--primary-border);
+      background: #fff;
+      color: #3730a3;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 999px;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .preset-btn:hover {
+      background: #e0e7ff;
+    }
+
+    .preset-btn.active {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    /* Filters Card */
     .filters-card {
       padding: 18px 20px;
     }
@@ -213,9 +339,9 @@
       }
     }
 
-    @media (min-width: 1024px) {
+    @media (min-width: 1080px) {
       .filters-grid {
-        grid-template-columns: 2.2fr 1.6fr 2fr 1.3fr 1.3fr auto;
+        grid-template-columns: 2.1fr 1.6fr 1.9fr 1.25fr 1.25fr auto;
       }
     }
 
@@ -226,7 +352,7 @@
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--text-muted);
-      margin-bottom: 6px;
+      margin-bottom: 5px;
     }
 
     .search-wrap {
@@ -261,7 +387,7 @@
       box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
     }
 
-    /* Custom Multi-Select Dropdown */
+    /* Multi-Select Dropdown */
     .ms-root {
       position: relative;
     }
@@ -318,7 +444,7 @@
       position: absolute;
       top: calc(100% + 6px);
       left: 0;
-      min-width: 240px;
+      min-width: 245px;
       width: 100%;
       background: var(--surface);
       border: 1px solid var(--border-strong);
@@ -449,19 +575,6 @@
       background: #e0e7ff;
     }
 
-    .review-pill {
-      display: inline-flex;
-      align-items: center;
-      gap: 6px;
-      padding: 4px 10px;
-      border-radius: 999px;
-      background: var(--warning-soft);
-      color: #92400e;
-      border: 1px solid #fde68a;
-      font-size: 12px;
-      font-weight: 600;
-    }
-
     /* KPI Grid */
     .kpi-grid {
       display: grid;
@@ -475,7 +588,7 @@
       }
     }
 
-    @media (min-width: 1180px) {
+    @media (min-width: 1120px) {
       .kpi-grid {
         grid-template-columns: repeat(5, 1fr);
       }
@@ -486,11 +599,16 @@
       display: flex;
       flex-direction: column;
       justify-content: space-between;
-      gap: 8px;
+      gap: 6px;
+    }
+
+    .kpi-card.highlight {
+      border-color: var(--primary-border);
+      background: linear-gradient(180deg, #ffffff 0%, #f5f7ff 100%);
     }
 
     .kpi-label {
-      font-size: 11.5px;
+      font-size: 11px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -518,12 +636,13 @@
 
     @media (min-width: 1024px) {
       .charts-grid {
-        grid-template-columns: repeat(2, 1fr);
+        grid-template-columns: repeat(3, 1fr);
       }
     }
 
     .chart-card {
       padding: 18px 20px;
+      position: relative;
     }
 
     .chart-head {
@@ -531,7 +650,7 @@
       flex-wrap: wrap;
       align-items: center;
       justify-content: space-between;
-      gap: 10px;
+      gap: 8px;
       margin-bottom: 14px;
     }
 
@@ -539,6 +658,7 @@
       margin: 0;
       font-size: 15px;
       font-weight: 700;
+      color: var(--text);
     }
 
     .chart-sub {
@@ -549,10 +669,19 @@
 
     .chart-body {
       width: 100%;
-      min-height: 240px;
+      min-height: 190px;
     }
 
-    /* Table */
+    .svg-bar-row {
+      margin-bottom: 12px;
+      cursor: default;
+    }
+
+    .svg-bar-row:hover .bar-label {
+      color: var(--primary);
+    }
+
+    /* Table Cards */
     .table-card {
       overflow: hidden;
     }
@@ -575,7 +704,7 @@
     table {
       width: 100%;
       border-collapse: collapse;
-      min-width: 1120px;
+      min-width: 1080px;
     }
 
     th {
@@ -586,7 +715,7 @@
       text-transform: uppercase;
       letter-spacing: 0.05em;
       text-align: left;
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-bottom: 1px solid var(--border);
       user-select: none;
       white-space: nowrap;
@@ -606,7 +735,7 @@
     }
 
     td {
-      padding: 12px 14px;
+      padding: 11px 13px;
       border-bottom: 1px solid var(--border);
       font-size: 13px;
       vertical-align: top;
@@ -644,12 +773,16 @@
     .badge-marine { background: #d1fae5; color: #065f46; }
     .badge-wc { background: #ede9fe; color: #5b21b6; }
 
-    .status-active { background: var(--success-soft); color: #065f46; border: 1px solid #a7f3d0; }
-    .status-expired { background: var(--danger-soft); color: #991b1b; border: 1px solid #fecaca; }
-    .status-upcoming { background: var(--info-soft); color: #075985; border: 1px solid #bae6fd; }
+    .status-active { background: var(--success-soft); color: #065f46; border: 1px solid var(--success-border); }
+    .status-expired { background: var(--danger-soft); color: #991b1b; border: 1px solid var(--danger-border); }
+    .status-upcoming { background: var(--info-soft); color: #075985; border: 1px solid var(--info-border); }
+
+    .urgency-high { background: var(--danger-soft); color: #991b1b; border: 1px solid var(--danger-border); }
+    .urgency-med { background: var(--warning-soft); color: #92400e; border: 1px solid var(--warning-border); }
+    .urgency-low { background: var(--success-soft); color: #065f46; border: 1px solid var(--success-border); }
 
     .loc-cell {
-      max-width: 260px;
+      max-width: 240px;
       white-space: nowrap;
       overflow: hidden;
       text-overflow: ellipsis;
@@ -678,7 +811,7 @@
       position: fixed;
       top: 0;
       right: 0;
-      width: min(520px, 100vw);
+      width: min(560px, 100vw);
       height: 100vh;
       background: var(--surface);
       box-shadow: var(--shadow-lg);
@@ -714,14 +847,14 @@
     .detail-grid {
       display: grid;
       grid-template-columns: repeat(2, 1fr);
-      gap: 12px;
+      gap: 10px;
     }
 
     .detail-box {
       background: var(--surface-subtle);
       border: 1px solid var(--border);
       border-radius: var(--radius-md);
-      padding: 12px;
+      padding: 11px 12px;
     }
 
     .detail-box.full {
@@ -729,7 +862,7 @@
     }
 
     .detail-label {
-      font-size: 11px;
+      font-size: 10.5px;
       font-weight: 700;
       text-transform: uppercase;
       letter-spacing: 0.05em;
@@ -742,6 +875,26 @@
       font-weight: 600;
       color: var(--text);
       word-break: break-word;
+    }
+
+    .si-mini-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 8px;
+      margin-top: 4px;
+    }
+
+    @media (min-width: 480px) {
+      .si-mini-grid {
+        grid-template-columns: repeat(3, 1fr);
+      }
+    }
+
+    .si-mini {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      padding: 8px 10px;
     }
 
     /* Toast */
@@ -766,6 +919,27 @@
       opacity: 1;
       transform: translateX(-50%) translateY(0);
     }
+
+    /* Hover Tooltip */
+    .chart-tooltip {
+      position: fixed;
+      background: #0f172a;
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 6px 10px;
+      border-radius: 8px;
+      pointer-events: none;
+      z-index: 110;
+      opacity: 0;
+      transition: opacity 0.12s ease;
+      box-shadow: var(--shadow-md);
+      white-space: nowrap;
+    }
+
+    .chart-tooltip.show {
+      opacity: 1;
+    }
   </style>
 </head>
 <body>
@@ -780,21 +954,65 @@
         </div>
         <div>
           <h1 class="title">Insurance Policy Portfolio Dashboard</h1>
-          <p class="subtitle">Source: <code>insurance_pdf_extractor</code> (Insurance Policy Data tab) &middot; 12 Embedded Policies</p>
+          <p class="subtitle">Google Sheet: <code>Insurance Policy Data</code> &middot; 12 Embedded Policies &middot; Zero External Dependencies</p>
         </div>
       </div>
+
       <div class="header-actions">
-        <div class="quick-toggle-group" role="group" aria-label="Quick validity toggle">
-          <button type="button" class="toggle-btn active" data-quick="all">All (12)</button>
-          <button type="button" class="toggle-btn" data-quick="Active">Active</button>
-          <button type="button" class="toggle-btn" data-quick="Expired">Expired</button>
-        </div>
-        <span class="ref-pill">Ref Date: 2026-12-26</span>
-        <button type="button" class="btn btn-primary" id="exportCsvBtn">Export CSV</button>
+        <span class="ref-pill" id="refDatePill">Today: --</span>
+        <button type="button" class="btn btn-success" id="exportAllExcelBtn" title="Download 5-sheet Excel Workbook (.xls)">
+          <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3v12m0 0l-4-4m4 4l4-4M4 17v2a2 2 0 002 2h12a2 2 0 002-2v-2" />
+          </svg>
+          Export All Reports (.xls)
+        </button>
+        <button type="button" class="btn btn-primary" id="exportRenewalsExcelBtn" title="Download Upcoming Renewals Excel Report (.xls)">
+          Export Renewals (.xls)
+        </button>
+        <button type="button" class="btn" id="exportCsvBtn" title="Download filtered Policy Register as CSV">
+          Export CSV
+        </button>
       </div>
     </header>
 
-    <!-- Filter Bar -->
+    <!-- Prominent Renewal Date Range Filter -->
+    <section class="card renewal-bar" aria-label="Upcoming Renewal Date Range Filter">
+      <div class="renewal-bar-top">
+        <div class="renewal-title">
+          <svg width="18" height="18" fill="none" stroke="#4f46e5" stroke-width="2.2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M8 7V3m8 4V3m-9 8h10M5 21h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v12a2 2 0 002 2z" />
+          </svg>
+          Renewal Date Range Filter
+          <span class="renewal-badge" id="renewalWindowBadge">0 upcoming renewals</span>
+        </div>
+        <button type="button" class="btn btn-primary btn-sm" id="exportRenewalsInlineBtn">
+          Export These Renewals (.xls)
+        </button>
+      </div>
+
+      <div class="renewal-controls">
+        <div class="date-field">
+          <label class="field-label" for="renewalFrom" style="color:#3730a3;">Renewal From</label>
+          <input type="date" id="renewalFrom" class="date-input" />
+        </div>
+        <div class="date-field">
+          <label class="field-label" for="renewalTo" style="color:#3730a3;">Renewal To</label>
+          <input type="date" id="renewalTo" class="date-input" />
+        </div>
+        <div style="flex:1;min-width:260px;">
+          <span class="field-label" style="color:#3730a3;">Quick Presets</span>
+          <div class="presets-wrap">
+            <button type="button" class="preset-btn active" data-preset="all">All Dates</button>
+            <button type="button" class="preset-btn" data-preset="30d">Next 30 Days</button>
+            <button type="button" class="preset-btn" data-preset="90d">Next 90 Days</button>
+            <button type="button" class="preset-btn" data-preset="180d">Next 6 Months</button>
+            <button type="button" class="preset-btn" data-preset="fy2627">FY 2026-27</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Main Filters Panel -->
     <section class="card filters-card" aria-label="Portfolio filters">
       <div class="filters-grid">
         <div>
@@ -803,7 +1021,7 @@
             <svg class="search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
             </svg>
-            <input id="searchInput" class="input" type="text" placeholder="Client, policy #, location, occupancy, notes..." />
+            <input id="searchInput" class="input" type="text" placeholder="Policy #, Insured, Insurer, Risk Location, Occupancy..." />
           </div>
         </div>
 
@@ -813,55 +1031,60 @@
         <div id="msStatus"></div>
 
         <div>
-          <button type="button" class="btn" id="resetBtn" style="height:38px;width:100%;">Reset</button>
+          <button type="button" class="btn" id="resetBtn" style="height:38px;width:100%;">Reset All</button>
         </div>
       </div>
 
       <div class="filter-footer">
         <div class="chips-wrap">
+          <div class="quick-toggle-group" role="group" aria-label="Quick validity toggle">
+            <button type="button" class="toggle-btn active" data-quick="all">All</button>
+            <button type="button" class="toggle-btn" data-quick="Active">Active</button>
+            <button type="button" class="toggle-btn" data-quick="Expired">Expired</button>
+          </div>
           <span id="filterCountText">Showing <strong>12</strong> of 12 policies</span>
           <div id="activeChips" class="chips-wrap"></div>
         </div>
-        <span class="review-pill">All 12 policies flagged "Needs review"</span>
+        <span class="muted">All 12 policies flagged "Needs review"</span>
       </div>
     </section>
 
-    <!-- KPI Cards -->
-    <section class="kpi-grid" aria-label="Key metrics">
+    <!-- KPI Summary Cards -->
+    <section class="kpi-grid" aria-label="KPI Summary Cards">
+      <div class="card kpi-card">
+        <div class="kpi-label">Total Policies</div>
+        <div class="kpi-value" id="kpiTotalPolicies">12</div>
+        <div class="kpi-sub" id="kpiClientsSub">0 unique clients</div>
+      </div>
       <div class="card kpi-card">
         <div class="kpi-label">Total Sum Insured</div>
         <div class="kpi-value" id="kpiTotalSI">₹0</div>
-        <div class="kpi-sub" id="kpiTotalSISub">Across reported policies</div>
+        <div class="kpi-sub" id="kpiTotalSIFull">₹0</div>
       </div>
       <div class="card kpi-card">
-        <div class="kpi-label">Active Policies</div>
-        <div class="kpi-value" id="kpiActive">0</div>
-        <div class="kpi-sub" id="kpiActiveSub">As of 2026-12-26</div>
+        <div class="kpi-label">Active vs Expired</div>
+        <div class="kpi-value" id="kpiActiveExpired">0 / 0</div>
+        <div class="kpi-sub" id="kpiUpcomingSub">0 upcoming start</div>
+      </div>
+      <div class="card kpi-card highlight">
+        <div class="kpi-label" style="color:#4338ca;">Upcoming Renewals</div>
+        <div class="kpi-value" id="kpiRenewals" style="color:#4f46e5;">0</div>
+        <div class="kpi-sub" id="kpiRenewalsSub">In selected date range</div>
       </div>
       <div class="card kpi-card">
-        <div class="kpi-label">Expired Policies</div>
-        <div class="kpi-value" id="kpiExpired">0</div>
-        <div class="kpi-sub" id="kpiExpiredSub">Period ended</div>
-      </div>
-      <div class="card kpi-card">
-        <div class="kpi-label">Missing Total SI</div>
-        <div class="kpi-value" id="kpiMissingSI">0</div>
-        <div class="kpi-sub">Burglary / WC unprinted</div>
-      </div>
-      <div class="card kpi-card">
-        <div class="kpi-label">Unique Clients</div>
-        <div class="kpi-value" id="kpiClients">0</div>
-        <div class="kpi-sub" id="kpiInsurersSub">0 insurers</div>
+        <div class="kpi-label">Total Stocks SI</div>
+        <div class="kpi-value" id="kpiStocksSI">₹0</div>
+        <div class="kpi-sub" id="kpiStocksSIFull">₹0</div>
       </div>
     </section>
 
     <!-- Inline SVG Charts -->
-    <section class="charts-grid" aria-label="Portfolio charts">
+    <section class="charts-grid" aria-label="Portfolio Analytics">
       <div class="card chart-card">
         <div class="chart-head">
           <div>
-            <h2 class="chart-title">Sum Insured by Insurer</h2>
-            <p class="chart-sub">Reported Total SI (INR)</p>
+            <h2 class="chart-title">Total SI by Insurance Company</h2>
+            <p class="chart-sub">Horizontal bar breakdown (INR)</p>
           </div>
         </div>
         <div class="chart-body" id="chartInsurer"></div>
@@ -870,10 +1093,10 @@
       <div class="card chart-card">
         <div class="chart-head">
           <div>
-            <h2 class="chart-title">Policy Type Breakdown</h2>
-            <p class="chart-sub">Toggle between Total SI and Policy Count</p>
+            <h2 class="chart-title">Portfolio by Policy Type</h2>
+            <p class="chart-sub">Toggle Total SI vs Policy Count</p>
           </div>
-          <div class="quick-toggle-group" role="group" aria-label="Policy type metric">
+          <div class="quick-toggle-group" role="group" aria-label="Policy type metric toggle">
             <button type="button" class="toggle-btn active" id="typeMetricSI">Total SI</button>
             <button type="button" class="toggle-btn" id="typeMetricCount">Count</button>
           </div>
@@ -884,30 +1107,54 @@
       <div class="card chart-card">
         <div class="chart-head">
           <div>
-            <h2 class="chart-title">Coverage Component Mix</h2>
-            <p class="chart-sub">Building, Plant &amp; Machinery, and Stocks SI</p>
+            <h2 class="chart-title">Asset SI Breakdown</h2>
+            <p class="chart-sub">Building vs Plant &amp; Machinery vs Stocks</p>
           </div>
         </div>
-        <div class="chart-body" id="chartCoverage"></div>
-      </div>
-
-      <div class="card chart-card">
-        <div class="chart-head">
-          <div>
-            <h2 class="chart-title">Validity Status</h2>
-            <p class="chart-sub">Active, Expired, and Upcoming policies</p>
-          </div>
-        </div>
-        <div class="chart-body" id="chartStatus"></div>
+        <div class="chart-body" id="chartAsset"></div>
       </div>
     </section>
 
-    <!-- Policy Register Table -->
+    <!-- Dedicated Upcoming Renewals Highlight Table -->
+    <section class="card table-card" aria-label="Upcoming Renewals" style="border-color: var(--primary-border);">
+      <div class="table-head" style="background: linear-gradient(90deg, #eef2ff 0%, #ffffff 100%);">
+        <div>
+          <h2 class="chart-title" style="color:#1e1b4b;">Upcoming Renewals</h2>
+          <p class="chart-sub" id="renewalsSubtitle">Policies expiring within the selected date range, sorted soonest first</p>
+        </div>
+        <div style="display:flex;align-items:center;gap:8px;flex-wrap:wrap;">
+          <span class="badge urgency-high">&le;30d</span>
+          <span class="badge urgency-med">&le;90d</span>
+          <span class="badge urgency-low">&gt;90d</span>
+        </div>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th>Sr. No.</th>
+              <th>Insured Name</th>
+              <th>Policy Number</th>
+              <th>Insurer</th>
+              <th>Type</th>
+              <th>End Date</th>
+              <th>Days Left</th>
+              <th>Risk Location</th>
+              <th class="num">Total SI</th>
+              <th>Action</th>
+            </tr>
+          </thead>
+          <tbody id="renewalsBody"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- Sortable Policy Register Table -->
     <section class="card table-card" aria-label="Policy Register">
       <div class="table-head">
         <div>
           <h2 class="chart-title">Policy Register</h2>
-          <p class="chart-sub">Click any row to inspect full policy details in the drawer</p>
+          <p class="chart-sub">Click any row or "View Details" to inspect full SI breakdown, occupancy, and source file</p>
         </div>
         <span class="muted" id="tableCountLabel">12 records</span>
       </div>
@@ -915,16 +1162,17 @@
         <table>
           <thead>
             <tr>
-              <th class="sortable" data-sort="sr">#</th>
-              <th class="sortable" data-sort="insurer">Insurance Company</th>
-              <th class="sortable" data-sort="insured">Client Name</th>
-              <th class="sortable" data-sort="policyNo">Policy No.</th>
-              <th class="sortable" data-sort="type">Type</th>
-              <th class="sortable" data-sort="startDate">Period</th>
+              <th class="sortable" data-sort="sr">Sr. No.</th>
+              <th class="sortable" data-sort="insured">Insured Name</th>
+              <th class="sortable" data-sort="policyNo">Policy Number</th>
+              <th class="sortable" data-sort="insurer">Insurer</th>
+              <th class="sortable" data-sort="type">Policy Type</th>
+              <th class="sortable" data-sort="startDate">Start Date</th>
+              <th class="sortable" data-sort="endDate">End Date</th>
               <th class="sortable" data-sort="validity">Validity</th>
               <th class="sortable" data-sort="location">Risk Location</th>
               <th class="sortable num" data-sort="totalSI">Total SI</th>
-              <th class="sortable" data-sort="status">Review</th>
+              <th>Actions</th>
             </tr>
           </thead>
           <tbody id="registerBody"></tbody>
@@ -935,27 +1183,27 @@
 
   <!-- Slide-over Detail Drawer -->
   <div class="drawer-backdrop" id="drawerBackdrop"></div>
-  <aside class="drawer" id="drawer" aria-label="Policy details">
+  <aside class="drawer" id="drawer" aria-label="Policy Details Drawer">
     <div class="drawer-head">
       <div>
         <div class="muted" id="drawerMeta">Policy #</div>
         <h2 class="chart-title" id="drawerTitle" style="margin-top:2px;">Client Name</h2>
       </div>
-      <button type="button" class="btn" id="drawerCloseBtn">Close</button>
+      <button type="button" class="btn btn-sm" id="drawerCloseBtn">Close</button>
     </div>
     <div class="drawer-body" id="drawerBody"></div>
   </aside>
 
+  <!-- Floating Tooltip & Toast -->
+  <div class="chart-tooltip" id="chartTooltip"></div>
   <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
   <script>
     (function () {
       "use strict";
 
-      const REF_DATE = "2026-12-26"; // YYYY-MM-DD
-
       // =====================================================================
-      // 1. EMBEDDED VERBATIM DATA (12 POLICIES)
+      // 1. EMBEDDED VERBATIM DATA (ALL 12 POLICIES FROM "Insurance Policy Data")
       // =====================================================================
       const RAW_POLICIES = [
         {
@@ -966,15 +1214,18 @@
           startDate: "08-12-2026",
           endDate: "07-12-2027",
           location: "KALPANA AGRI COMMODITIES MARKET,GUMTHALA, KAMPTEE, DIST. NAGPUR,,,441104,MAUDA,NAGPUR",
-          occupancy: "Cotton Gin and Press Houses",
-          siText: "Building SI: 35000000, Plant & Machinery SI: 35000000, Total SI: 70000000",
+          occCode: "",
+          occDesc: "Cotton Gin and Press Houses",
           buildingSI: 35000000,
-          machinerySI: 35000000,
-          stocksSI: null,
+          ffSI: 0,
+          pmSI: 35000000,
+          otherSI: 0,
+          stocksSI: 0,
           totalSI: 70000000,
-          type: "Package",
+          sourceFile: "5130028844_BLUSBSUSPCK_202612090205262_1406.pdf",
           status: "Needs review",
-          notes: "Package policy: Fire section only"
+          notes: "Package policy: Fire section only",
+          type: "Package"
         },
         {
           sr: 2,
@@ -984,15 +1235,18 @@
           startDate: "29-12-2026",
           endDate: "28-12-2027",
           location: "KALPANA AGRI INDUSTRIES PVT LTD GODOWN NO 1,2,3,4,5,6,7 SURVEY NO 671 VILAGE WADODA, KAMTEE NAGPUR 441001",
-          occupancy: "4002 | Storage of Category I hazardous Goods subject to warranty that goods listed in..",
-          siText: "Stocks SI: 100000000, Total SI: 100000000",
-          buildingSI: null,
-          machinerySI: null,
+          occCode: "4002",
+          occDesc: "Storage of Category I hazardous Goods subject to warranty that goods listed in..",
+          buildingSI: 0,
+          ffSI: 0,
+          pmSI: 0,
+          otherSI: 0,
           stocksSI: 100000000,
           totalSI: 100000000,
-          type: "Fire",
+          sourceFile: "LF_POLICYSCHEDULEFIRELF_67380382.pdf",
           status: "Needs review",
-          notes: "Occupancy description is cut off in the PDF itself"
+          notes: "Occupancy description is cut off in the PDF itself",
+          type: "Fire"
         },
         {
           sr: 3,
@@ -1002,15 +1256,18 @@
           startDate: "01-12-2026",
           endDate: "31-08-2027",
           location: "BELONGING TO MR.JAIPRAKASH CHANDAK, MR.NARENDRA CHANDAK, MRS.RAMADEVI CHANDAK, KASARA NO.446/1 NH.NO.69, MALEGAON(TN), TAS AONER,DIST- NAGPUR 441107",
-          occupancy: "4002 | Storage of Category I hazardous Goods subject to warranty that goods listed in..",
-          siText: "Stocks SI: 30000000, Total SI: 30000000",
-          buildingSI: null,
-          machinerySI: null,
+          occCode: "4002",
+          occDesc: "Storage of Category I hazardous Goods subject to warranty that goods listed in..",
+          buildingSI: 0,
+          ffSI: 0,
+          pmSI: 0,
+          otherSI: 0,
           stocksSI: 30000000,
           totalSI: 30000000,
-          type: "Fire",
+          sourceFile: "UF_POLICYSCHEDULEFIREUF_47202241.pdf",
           status: "Needs review",
-          notes: "Occupancy description is cut off in the PDF itself"
+          notes: "Occupancy description is cut off in the PDF itself",
+          type: "Fire"
         },
         {
           sr: 4,
@@ -1020,15 +1277,18 @@
           startDate: "26-12-2023",
           endDate: "25-12-2024",
           location: "1. TIRUPATI INDUSTRIES NANDGAON HINGHANGHAT DIST WARDHA 442301 2. VENKTESH INDUSTRIES NANDGAON HINGHANGHAT DISST WARDHA 442301 3. BALAJI GINNING FACTORY CENTRAL GODOWN BUILDING NANDGAON HINGHNGHAT DISST WARDHA 442301",
-          occupancy: "2138 | Oil Mills (Vegetable)",
-          siText: "Stocks SI: 30000000, Total SI: 30000000",
-          buildingSI: null,
-          machinerySI: null,
+          occCode: "2138",
+          occDesc: "Oil Mills (Vegetable)",
+          buildingSI: 0,
+          ffSI: 0,
+          pmSI: 0,
+          otherSI: 0,
           stocksSI: 30000000,
           totalSI: 30000000,
-          type: "Fire",
+          sourceFile: "US_POLICYSCHEDULEFIREUS_52352416 (1).PDF",
           status: "Needs review",
-          notes: "Stocks insured on floater basis across locations; Policy period has ended"
+          notes: "Stocks insured on floater basis across locations; Policy period has ended",
+          type: "Fire"
         },
         {
           sr: 5,
@@ -1038,15 +1298,18 @@
           startDate: "14-12-2026",
           endDate: "13-12-2027",
           location: "DILIP GOVERDAN RATHI GODOWN KASARA NO 60/1/A BORGAON [NANDGAON], TAH HINGANGHAT, DIST. WARDHA.-442301",
-          occupancy: "Burglary",
-          siText: "Stocks SI: 100000000, Total SI: null",
-          buildingSI: null,
-          machinerySI: null,
+          occCode: "",
+          occDesc: "",
+          buildingSI: 0,
+          ffSI: 0,
+          pmSI: 0,
+          otherSI: 0,
           stocksSI: 100000000,
-          totalSI: null,
-          type: "Burglary",
+          totalSI: 0,
+          sourceFile: "16010046260100000221B_-1.pdf",
           status: "Needs review",
-          notes: "Burglary policy; Total SI is not printed; check stock amount against the endorsement line"
+          notes: "Burglary policy; Total SI is not printed; check stock amount against the endorsement line",
+          type: "Burglary"
         },
         {
           sr: 6,
@@ -1056,15 +1319,18 @@
           startDate: "20-11-2026",
           endDate: "19-11-2027",
           location: "SHRINIWAS WAREHOUSE, GODOWN NO.1,2,3 &4,SURVEY NO. 236, MOUZA- NANDGAON , TAHSIL-HINGANGHAT, DIST- WARDHA. 442301",
-          occupancy: "4002 | Storage of Category I hazardous Goods subject to warranty that goods listed in..",
-          siText: "Stocks SI: 130000000, Total SI: 130000000",
-          buildingSI: null,
-          machinerySI: null,
+          occCode: "4002",
+          occDesc: "Storage of Category I hazardous Goods subject to warranty that goods listed in..",
+          buildingSI: 0,
+          ffSI: 0,
+          pmSI: 0,
+          otherSI: 0,
           stocksSI: 130000000,
           totalSI: 130000000,
-          type: "Fire",
+          sourceFile: "LF_POLICYSCHEDULEFIRELF_40336466.pdf",
           status: "Needs review",
-          notes: "Occupancy description is cut off in the PDF itself"
+          notes: "Occupancy description is cut off in the PDF itself",
+          type: "Fire"
         },
         {
           sr: 7,
@@ -1074,15 +1340,18 @@
           startDate: "16-12-2026",
           endDate: "15-12-2027",
           location: "1-KHASARA NO 279/2 MOUZA AAMDI VILLAGE,TEHSIL PARSHIONI DIST- NAGPUR,Maharashtra,Nagpur,Nagpur - District Others,441105",
-          occupancy: "2063 | Cotton Gin and Press Houses",
-          siText: "Building SI: 80000000, Plant & Machinery SI: 80000000, Stocks SI: 400000000, Total SI: 560000000",
+          occCode: "2063",
+          occDesc: "Cotton Gin and Press Houses",
           buildingSI: 80000000,
-          machinerySI: 80000000,
+          ffSI: 0,
+          pmSI: 80000000,
+          otherSI: 0,
           stocksSI: 400000000,
           totalSI: 560000000,
-          type: "Fire",
+          sourceFile: "281300112610000440_Giriraj.pdf",
           status: "Needs review",
-          notes: ""
+          notes: "",
+          type: "Fire"
         },
         {
           sr: 8,
@@ -1092,15 +1361,18 @@
           startDate: "21-12-2026",
           endDate: "20-12-2027",
           location: "Coverage provided is for \"All over India\" ALL OVER MAHARASHTRA,, , , , WARORA, 442907, CHANDRAPUR, MAHARASHTRA, INDIA",
-          occupancy: "Work related to Oil Mill",
-          siText: "Total SI: null",
-          buildingSI: null,
-          machinerySI: null,
-          stocksSI: null,
-          totalSI: null,
-          type: "WC",
+          occCode: "",
+          occDesc: "Work related to Oil Mill",
+          buildingSI: 0,
+          ffSI: 0,
+          pmSI: 0,
+          otherSI: 0,
+          stocksSI: 0,
+          totalSI: 0,
+          sourceFile: "5190025216_EMPPOLSCH_202612220394471_Producer_Copy.pdf",
           status: "Needs review",
-          notes: "Employees Compensation: liability limit is not a property sum insured"
+          notes: "Employees Compensation: liability limit is not a property sum insured",
+          type: "WC"
         },
         {
           sr: 9,
@@ -1109,16 +1381,19 @@
           policyNo: "6539914453",
           startDate: "17-12-2026",
           endDate: "16-12-2027",
-          location: "Marine open policy",
-          occupancy: "Marine open policy",
-          siText: "Total SI: 50000000",
-          buildingSI: null,
-          machinerySI: null,
-          stocksSI: null,
+          location: "",
+          occCode: "",
+          occDesc: "",
+          buildingSI: 0,
+          ffSI: 0,
+          pmSI: 0,
+          otherSI: 0,
+          stocksSI: 0,
           totalSI: 50000000,
-          type: "Marine",
+          sourceFile: "0029752000_6539914453_MARNB6_202612220281723_UN.pdf",
           status: "Needs review",
-          notes: "Marine open policy: Total SI is the initial sum insured; no fixed risk location"
+          notes: "Marine open policy: Total SI is the initial sum insured; no fixed risk location",
+          type: "Marine"
         },
         {
           sr: 10,
@@ -1128,15 +1403,18 @@
           startDate: "05-01-2026",
           endDate: "04-08-2026",
           location: "R P AGRO WAREHOUSING GODOWN NO. 1, SURVEY NO. 162/1/A/1/1/2/1 & 162/1/A/1/1/2/2, MOUZA-KADAJANA, TAH-HINGANGHAT, DIST-WARDHA MAHARASHTRA WARDHA 442301 WARDHA",
-          occupancy: "Material stored in Godown and Silos - Storage of Category I hazardous Goods",
-          siText: "Stocks SI: 40000000, Total SI: 40000000",
-          buildingSI: null,
-          machinerySI: null,
+          occCode: "",
+          occDesc: "Material stored in Godown and Silos - Storage of Category I hazardous Goods subject to warranty that goods listed in Category II, III, Coir waste, Coir fibre and Caddies are not stored : : therein",
+          buildingSI: 0,
+          ffSI: 0,
+          pmSI: 0,
+          otherSI: 0,
           stocksSI: 40000000,
           totalSI: 40000000,
-          type: "Fire",
+          sourceFile: "policy_document_181100-11-2026-667 (1).pdf",
           status: "Needs review",
-          notes: "OCR used; Policy period has ended"
+          notes: "OCR used; Policy period has ended",
+          type: "Fire"
         },
         {
           sr: 11,
@@ -1146,15 +1424,18 @@
           startDate: "05-01-2026",
           endDate: "04-08-2026",
           location: "R P AGRO WAREHOUSING GODOWN NO. 1, SURVEY NO. 162/1/A/1/1/2/1 & 162/1/A/1/1/2/2, MOUZA-KADAJANA, TAH- HINGANGHAT, DIST- WARDHA,WARDHA- 442301,MAHARASHTRA",
-          occupancy: "Burglary",
-          siText: "Stocks SI: 40000000, Total SI: 40000000",
-          buildingSI: null,
-          machinerySI: null,
+          occCode: "",
+          occDesc: "",
+          buildingSI: 0,
+          ffSI: 0,
+          pmSI: 0,
+          otherSI: 0,
           stocksSI: 40000000,
           totalSI: 40000000,
-          type: "Burglary",
+          sourceFile: "policy_document_181100-48-2026-4047 (1).pdf",
           status: "Needs review",
-          notes: "Burglary first-loss policy; First loss 25%: Indian Rupees One Crore Only in words; Policy period has ended"
+          notes: "Burglary first-loss policy; First loss 25%: Indian Rupees One Crore Only in words, differs from the property value shown; Policy period has ended",
+          type: "Burglary"
         },
         {
           sr: 12,
@@ -1164,48 +1445,67 @@
           startDate: "17-12-2026",
           endDate: "16-03-2027",
           location: "G.NO.3 VIDHARBA NAGRIKRIK SAHAKARI PATH SANSTHA N. H. 347-A WARDHA HIGHWAY ROAD MOUZA KAWADGHT S. NO 673,,67/4 KAWADGHAT WARDHA ROAD 442301",
-          occupancy: "4002 | Storage of Category I hazardous Goods subject to warranty that goods listed in..",
-          siText: "Stocks SI: 5000000, Total SI: 5000000",
-          buildingSI: null,
-          machinerySI: null,
+          occCode: "4002",
+          occDesc: "Storage of Category I hazardous Goods subject to warranty that goods listed in..",
+          buildingSI: 0,
+          ffSI: 0,
+          pmSI: 0,
+          otherSI: 0,
           stocksSI: 5000000,
           totalSI: 5000000,
-          type: "Fire",
+          sourceFile: "UF_POLICYSCHEDULEFIREUF_60468912 (1) (1).pdf",
           status: "Needs review",
-          notes: "Occupancy description is cut off in the PDF itself"
+          notes: "Occupancy description is cut off in the PDF itself",
+          type: "Fire"
         }
       ];
 
       // =====================================================================
-      // 2. DATE & INR FORMATTING HELPERS
+      // 2. DATE, CURRENCY & UTILITY HELPERS
       // =====================================================================
-      function parseDMY(str) {
-        const [d, m, y] = str.split("-").map(Number);
-        return new Date(Date.UTC(y, m - 1, d));
+      const now = new Date();
+      const TODAY_UTC = Date.UTC(now.getFullYear(), now.getMonth(), now.getDate());
+      const MS_PER_DAY = 86400000;
+
+      function toISODate(utcMs) {
+        const d = new Date(utcMs);
+        const y = d.getUTCFullYear();
+        const m = String(d.getUTCMonth() + 1).padStart(2, "0");
+        const day = String(d.getUTCDate()).padStart(2, "0");
+        return `${y}-${m}-${day}`;
       }
 
-      const REF_UTC = parseDMY("26-12-2026");
+      const TODAY_ISO = toISODate(TODAY_UTC);
 
-      function computeValidity(startStr, endStr) {
-        const start = parseDMY(startStr);
-        const end = parseDMY(endStr);
-        if (REF_UTC < start) return "Upcoming";
-        if (REF_UTC > end) return "Expired";
+      function parseDMY(str) {
+        const [d, m, y] = str.split("-").map(Number);
+        return Date.UTC(y, m - 1, d);
+      }
+
+      function parseISO(str) {
+        if (!str) return null;
+        const [y, m, d] = str.split("-").map(Number);
+        return Date.UTC(y, m - 1, d);
+      }
+
+      function computeValidity(startUTC, endUTC) {
+        if (TODAY_UTC < startUTC) return "Upcoming";
+        if (TODAY_UTC > endUTC) return "Expired";
         return "Active";
       }
 
       function formatINRShort(amount) {
-        if (amount == null || Number.isNaN(amount)) return "Not printed";
-        const abs = Math.abs(amount);
-        const sign = amount < 0 ? "-" : "";
+        const val = Number(amount || 0);
+        if (val === 0) return "₹0";
+        const abs = Math.abs(val);
+        const sign = val < 0 ? "-" : "";
         if (abs >= 1e7) return `${sign}₹${(abs / 1e7).toFixed(2)} Cr`;
         if (abs >= 1e5) return `${sign}₹${(abs / 1e5).toFixed(2)} L`;
         return `${sign}₹${abs.toLocaleString("en-IN")}`;
       }
 
       function formatINRFull(amount) {
-        if (amount == null || Number.isNaN(amount)) return "Not printed";
-        return "₹" + Number(amount).toLocaleString("en-IN");
+        return "₹" + Number(amount || 0).toLocaleString("en-IN");
       }
 
       function shortenInsurer(name) {
@@ -1224,23 +1524,57 @@
           .replace(/"/g, "&quot;");
       }
 
+      function escapeXML(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;")
+          .replace(/'/g, "&apos;");
+      }
+
       function showToast(msg) {
         const el = document.getElementById("toast");
         el.textContent = msg;
         el.classList.add("show");
         clearTimeout(showToast._t);
-        showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2600);
       }
 
-      const POLICIES = RAW_POLICIES.map(p => ({
-        ...p,
-        startUTC: parseDMY(p.startDate).getTime(),
-        endUTC: parseDMY(p.endDate).getTime(),
-        validity: computeValidity(p.startDate, p.endDate)
-      }));
+      function bindTooltip(el, text) {
+        const tip = document.getElementById("chartTooltip");
+        el.addEventListener("mouseenter", (e) => {
+          tip.textContent = text;
+          tip.classList.add("show");
+          tip.style.left = `${Math.min(e.clientX + 12, window.innerWidth - 220)}px`;
+          tip.style.top = `${e.clientY - 34}px`;
+        });
+        el.addEventListener("mousemove", (e) => {
+          tip.style.left = `${Math.min(e.clientX + 12, window.innerWidth - 220)}px`;
+          tip.style.top = `${e.clientY - 34}px`;
+        });
+        el.addEventListener("mouseleave", () => {
+          tip.classList.remove("show");
+        });
+      }
+
+      // Enrich policies with UTC timestamps, validity, and days remaining
+      const POLICIES = RAW_POLICIES.map(p => {
+        const startUTC = parseDMY(p.startDate);
+        const endUTC = parseDMY(p.endDate);
+        const daysRemaining = Math.round((endUTC - TODAY_UTC) / MS_PER_DAY);
+        return {
+          ...p,
+          startUTC,
+          endUTC,
+          endISO: toISODate(endUTC),
+          daysRemaining,
+          validity: computeValidity(startUTC, endUTC)
+        };
+      });
 
       // =====================================================================
-      // 3. FILTER STATE & MULTI-SELECT DROPDOWN ENGINE
+      // 3. STATE & MULTI-SELECT DROPDOWNS
       // =====================================================================
       const state = {
         search: "",
@@ -1248,6 +1582,9 @@
         client: new Set(),
         type: new Set(),
         status: new Set(),
+        renewalFrom: "",
+        renewalTo: "",
+        preset: "all",
         sortKey: "sr",
         sortDir: "asc",
         typeMetric: "si" // 'si' | 'count'
@@ -1273,7 +1610,7 @@
           <div class="ms-panel" role="listbox" aria-multiselectable="true">
             ${searchable ? `
               <div class="ms-search-box">
-                <input type="text" class="ms-search-input" placeholder="Filter ${escapeHTML(label.toLowerCase())}..." />
+                <input type="text" class="ms-search-input" placeholder="Search ${escapeHTML(label.toLowerCase())}..." />
               </div>
             ` : ""}
             <div class="ms-actions">
@@ -1364,10 +1701,7 @@
         });
 
         panel.addEventListener("click", (e) => e.stopPropagation());
-
-        if (searchInput) {
-          searchInput.addEventListener("input", renderOptions);
-        }
+        if (searchInput) searchInput.addEventListener("input", renderOptions);
 
         mount.querySelector('[data-act="all"]').addEventListener("click", () => {
           const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
@@ -1419,7 +1753,7 @@
 
         createMultiSelect({
           mountId: "msClient",
-          label: "Client Name",
+          label: "Client Name (Insured)",
           allLabel: "All Clients",
           stateKey: "client",
           options: clients.map(v => ({ value: v, label: v })),
@@ -1437,7 +1771,7 @@
 
         createMultiSelect({
           mountId: "msStatus",
-          label: "Validity",
+          label: "Validity Status",
           allLabel: "All Statuses",
           stateKey: "status",
           options: statuses.map(v => ({ value: v, label: v })),
@@ -1446,44 +1780,95 @@
       }
 
       // =====================================================================
-      // 4. FILTERING, SORTING & QUICK TOGGLE
+      // 4. FILTERING, RENEWAL WINDOW & SORTING
       // =====================================================================
-      function getFilteredPolicies() {
+      function getBaseFilteredPolicies() {
         const q = state.search.trim().toLowerCase();
-        const rows = POLICIES.filter(p => {
+        return POLICIES.filter(p => {
           if (state.insurer.size && !state.insurer.has(p.insurer)) return false;
           if (state.client.size && !state.client.has(p.insured)) return false;
           if (state.type.size && !state.type.has(p.type)) return false;
           if (state.status.size && !state.status.has(p.validity)) return false;
           if (q) {
-            const hay = `${p.insured} ${p.policyNo} ${p.location} ${p.occupancy} ${p.notes} ${p.insurer} ${p.type}`.toLowerCase();
+            const hay = `${p.policyNo} ${p.insured} ${p.insurer} ${p.location} ${p.occDesc} ${p.notes} ${p.type}`.toLowerCase();
             if (!hay.includes(q)) return false;
           }
           return true;
         });
+      }
 
+      function getFilteredPolicies() {
+        const rows = getBaseFilteredPolicies();
         const dir = state.sortDir === "asc" ? 1 : -1;
         rows.sort((a, b) => {
           const k = state.sortKey;
           if (k === "sr") return (a.sr - b.sr) * dir;
-          if (k === "totalSI") return ((a.totalSI ?? -1) - (b.totalSI ?? -1)) * dir;
+          if (k === "totalSI") return (a.totalSI - b.totalSI) * dir;
           if (k === "startDate") return (a.startUTC - b.startUTC) * dir;
+          if (k === "endDate") return (a.endUTC - b.endUTC) * dir;
           return String(a[k] || "").localeCompare(String(b[k] || "")) * dir;
         });
-
         return rows;
       }
 
+      function getUpcomingRenewals(baseRows) {
+        const fromUTC = parseISO(state.renewalFrom);
+        const toUTC = parseISO(state.renewalTo);
+        return baseRows
+          .filter(p => {
+            if (fromUTC != null && p.endUTC < fromUTC) return false;
+            if (toUTC != null && p.endUTC > toUTC) return false;
+            // If no date range is chosen, show non-expired policies sorted soonest first
+            if (fromUTC == null && toUTC == null) return p.daysRemaining >= 0;
+            return true;
+          })
+          .sort((a, b) => a.endUTC - b.endUTC);
+      }
+
+      function getRenewalWindowLabel() {
+        if (state.renewalFrom && state.renewalTo) return `${state.renewalFrom} to ${state.renewalTo}`;
+        if (state.renewalFrom) return `From ${state.renewalFrom}`;
+        if (state.renewalTo) return `Up to ${state.renewalTo}`;
+        return "All upcoming (from today)";
+      }
+
       function syncQuickToggleUI() {
-        const btns = document.querySelectorAll(".header-actions .toggle-btn");
         let mode = "all";
         if (state.status.size === 1 && state.status.has("Active")) mode = "Active";
         else if (state.status.size === 1 && state.status.has("Expired")) mode = "Expired";
-        btns.forEach(b => b.classList.toggle("active", b.dataset.quick === mode));
+        document.querySelectorAll("[data-quick]").forEach(btn => {
+          btn.classList.toggle("active", btn.dataset.quick === mode);
+        });
+      }
+
+      function applyRenewalPreset(preset) {
+        state.preset = preset;
+        if (preset === "all") {
+          state.renewalFrom = "";
+          state.renewalTo = "";
+        } else if (preset === "30d") {
+          state.renewalFrom = TODAY_ISO;
+          state.renewalTo = toISODate(TODAY_UTC + 30 * MS_PER_DAY);
+        } else if (preset === "90d") {
+          state.renewalFrom = TODAY_ISO;
+          state.renewalTo = toISODate(TODAY_UTC + 90 * MS_PER_DAY);
+        } else if (preset === "180d") {
+          state.renewalFrom = TODAY_ISO;
+          state.renewalTo = toISODate(TODAY_UTC + 180 * MS_PER_DAY);
+        } else if (preset === "fy2627") {
+          state.renewalFrom = "2026-04-01";
+          state.renewalTo = "2027-03-31";
+        }
+        document.getElementById("renewalFrom").value = state.renewalFrom;
+        document.getElementById("renewalTo").value = state.renewalTo;
+        document.querySelectorAll(".preset-btn").forEach(b => {
+          b.classList.toggle("active", b.dataset.preset === preset);
+        });
+        renderAll();
       }
 
       // =====================================================================
-      // 5. INLINE SVG CHARTS (ZERO EXTERNAL DEPENDENCIES)
+      // 5. PURE INLINE SVG CHARTS
       // =====================================================================
       function renderBarChart(containerId, items, colorFn, valueFormatter) {
         const el = document.getElementById(containerId);
@@ -1493,71 +1878,30 @@
         }
         const maxVal = Math.max(...items.map(i => i.value), 1);
 
-        el.innerHTML = items.map(item => {
-          const pct = Math.max(2, (item.value / maxVal) * 100);
+        el.innerHTML = items.map((item, idx) => {
+          const pct = item.value > 0 ? Math.max(2, (item.value / maxVal) * 100) : 0;
           const color = typeof colorFn === "function" ? colorFn(item) : colorFn;
           return `
-            <div style="margin-bottom:11px;">
+            <div class="svg-bar-row" data-tip-idx="${idx}">
               <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-bottom:4px;">
-                <span style="font-weight:600;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHTML(item.label)}">${escapeHTML(item.label)}</span>
+                <span class="bar-label" style="font-weight:600;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHTML(item.label)}">${escapeHTML(item.label)}</span>
                 <span style="font-weight:700;color:#0f172a;white-space:nowrap;">${escapeHTML(valueFormatter(item.value))}</span>
               </div>
-              <svg width="100%" height="12" viewBox="0 0 400 12" preserveAspectRatio="none" style="display:block;border-radius:999px;background:#f1f5f9;">
-                <rect x="0" y="0" width="${(pct * 4).toFixed(2)}" height="12" rx="6" fill="${color}" />
+              <svg width="100%" height="13" viewBox="0 0 400 13" preserveAspectRatio="none" style="display:block;border-radius:999px;background:#f1f5f9;">
+                <rect x="0" y="0" width="${(pct * 4).toFixed(2)}" height="13" rx="6.5" fill="${color}" />
               </svg>
             </div>
           `;
         }).join("");
-      }
 
-      function renderDonutChart(containerId, items) {
-        const el = document.getElementById(containerId);
-        const total = items.reduce((s, i) => s + i.value, 0);
-        if (!total) {
-          el.innerHTML = `<div class="muted" style="padding:36px 0;text-align:center;">No data for current filter</div>`;
-          return;
-        }
-
-        const r = 56;
-        const c = 2 * Math.PI * r;
-        let offset = 0;
-
-        const circles = items.map(item => {
-          const frac = item.value / total;
-          const dash = frac * c;
-          const circle = `<circle cx="75" cy="75" r="${r}" fill="none" stroke="${item.color}" stroke-width="20" stroke-dasharray="${dash.toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 75 75)" />`;
-          offset += dash;
-          return circle;
-        }).join("");
-
-        const legend = items.map(item => {
-          const pct = ((item.value / total) * 100).toFixed(0);
-          return `
-            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;padding:4px 0;">
-              <span style="display:flex;align-items:center;gap:8px;font-weight:600;color:#334155;">
-                <span style="width:10px;height:10px;border-radius:999px;background:${item.color};display:inline-block;"></span>
-                ${escapeHTML(item.label)}
-              </span>
-              <span style="font-weight:700;color:#0f172a;">${item.value} (${pct}%)</span>
-            </div>
-          `;
-        }).join("");
-
-        el.innerHTML = `
-          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;">
-            <svg width="150" height="150" viewBox="0 0 150 150" style="flex-shrink:0;">
-              <circle cx="75" cy="75" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="20" />
-              ${circles}
-              <text x="75" y="72" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">${total}</text>
-              <text x="75" y="90" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">POLICIES</text>
-            </svg>
-            <div style="flex:1;min-width:160px;">${legend}</div>
-          </div>
-        `;
+        el.querySelectorAll(".svg-bar-row").forEach(row => {
+          const item = items[Number(row.dataset.tipIdx)];
+          bindTooltip(row, `${item.label}: ${valueFormatter(item.value)}`);
+        });
       }
 
       // =====================================================================
-      // 6. RENDERING KPIs, CHIPS, CHARTS & TABLE
+      // 6. RENDERING UI SECTIONS
       // =====================================================================
       function renderChips() {
         const wrap = document.getElementById("activeChips");
@@ -1566,6 +1910,9 @@
         state.client.forEach(v => chips.push({ key: "client", val: v, text: `Client: ${v}` }));
         state.type.forEach(v => chips.push({ key: "type", val: v, text: `Type: ${v}` }));
         state.status.forEach(v => chips.push({ key: "status", val: v, text: `Validity: ${v}` }));
+        if (state.renewalFrom || state.renewalTo) {
+          chips.push({ key: "renewal", val: "range", text: `Renewal: ${getRenewalWindowLabel()}` });
+        }
 
         wrap.innerHTML = chips.map(c =>
           `<button type="button" class="chip" data-k="${escapeHTML(c.key)}" data-v="${escapeHTML(c.val)}">${escapeHTML(c.text)} &times;</button>`
@@ -1573,6 +1920,10 @@
 
         wrap.querySelectorAll(".chip").forEach(btn => {
           btn.addEventListener("click", () => {
+            if (btn.dataset.k === "renewal") {
+              applyRenewalPreset("all");
+              return;
+            }
             state[btn.dataset.k].delete(btn.dataset.v);
             dropdowns.forEach(d => d.sync());
             syncQuickToggleUI();
@@ -1581,36 +1932,42 @@
         });
       }
 
-      function renderKPIs(rows) {
-        const totalSI = rows.reduce((s, p) => s + (p.totalSI || 0), 0);
+      function renderKPIs(rows, renewals) {
+        const totalSI = rows.reduce((s, p) => s + p.totalSI, 0);
+        const totalStocksSI = rows.reduce((s, p) => s + p.stocksSI, 0);
         const activeCount = rows.filter(p => p.validity === "Active").length;
         const expiredCount = rows.filter(p => p.validity === "Expired").length;
-        const missingSI = rows.filter(p => p.totalSI == null).length;
+        const upcomingCount = rows.filter(p => p.validity === "Upcoming").length;
         const uniqueClients = new Set(rows.map(p => p.insured)).size;
-        const uniqueInsurers = new Set(rows.map(p => p.insurer)).size;
 
+        document.getElementById("kpiTotalPolicies").textContent = String(rows.length);
+        document.getElementById("kpiClientsSub").textContent = `${uniqueClients} unique client${uniqueClients === 1 ? "" : "s"}`;
         document.getElementById("kpiTotalSI").textContent = formatINRShort(totalSI);
-        document.getElementById("kpiTotalSISub").textContent = formatINRFull(totalSI);
-        document.getElementById("kpiActive").textContent = String(activeCount);
-        document.getElementById("kpiExpired").textContent = String(expiredCount);
-        document.getElementById("kpiMissingSI").textContent = String(missingSI);
-        document.getElementById("kpiClients").textContent = String(uniqueClients);
-        document.getElementById("kpiInsurersSub").textContent = `${uniqueInsurers} insurer${uniqueInsurers === 1 ? "" : "s"}`;
+        document.getElementById("kpiTotalSIFull").textContent = formatINRFull(totalSI);
+        document.getElementById("kpiActiveExpired").textContent = `${activeCount} / ${expiredCount}`;
+        document.getElementById("kpiUpcomingSub").textContent = `${upcomingCount} upcoming start`;
+        document.getElementById("kpiRenewals").textContent = String(renewals.length);
+        document.getElementById("kpiRenewalsSub").textContent = getRenewalWindowLabel();
+        document.getElementById("kpiStocksSI").textContent = formatINRShort(totalStocksSI);
+        document.getElementById("kpiStocksSIFull").textContent = formatINRFull(totalStocksSI);
+
+        document.getElementById("renewalWindowBadge").textContent =
+          `${renewals.length} upcoming renewal${renewals.length === 1 ? "" : "s"}`;
       }
 
       function renderCharts(rows) {
-        // 1. Insurer SI
-        const insurerMap = new Map();
+        // 1. Total SI by Insurance Company
+        const insMap = new Map();
         rows.forEach(p => {
           const k = shortenInsurer(p.insurer);
-          insurerMap.set(k, (insurerMap.get(k) || 0) + (p.totalSI || 0));
+          insMap.set(k, (insMap.get(k) || 0) + p.totalSI);
         });
-        const insurerItems = [...insurerMap.entries()]
+        const insItems = [...insMap.entries()]
           .map(([label, value]) => ({ label, value }))
           .sort((a, b) => b.value - a.value);
-        renderBarChart("chartInsurer", insurerItems, "#4f46e5", formatINRShort);
+        renderBarChart("chartInsurer", insItems, "#4f46e5", formatINRShort);
 
-        // 2. Policy Type
+        // 2. Portfolio by Policy Type
         const typeColors = {
           Fire: "#4f46e5",
           Burglary: "#d97706",
@@ -1620,7 +1977,7 @@
         };
         const typeMap = new Map();
         rows.forEach(p => {
-          const inc = state.typeMetric === "si" ? (p.totalSI || 0) : 1;
+          const inc = state.typeMetric === "si" ? p.totalSI : 1;
           typeMap.set(p.type, (typeMap.get(p.type) || 0) + inc);
         });
         const typeItems = [...typeMap.entries()]
@@ -1630,35 +1987,86 @@
           "chartType",
           typeItems,
           item => typeColors[item.label] || "#64748b",
-          state.typeMetric === "si" ? formatINRShort : v => `${v} policies`
+          state.typeMetric === "si" ? formatINRShort : v => `${v} polic${v === 1 ? "y" : "ies"}`
         );
 
-        // 3. Coverage Components
-        const bld = rows.reduce((s, p) => s + (p.buildingSI || 0), 0);
-        const mac = rows.reduce((s, p) => s + (p.machinerySI || 0), 0);
-        const stk = rows.reduce((s, p) => s + (p.stocksSI || 0), 0);
+        // 3. Asset SI Breakdown
+        const bld = rows.reduce((s, p) => s + p.buildingSI, 0);
+        const pm = rows.reduce((s, p) => s + p.pmSI, 0);
+        const stk = rows.reduce((s, p) => s + p.stocksSI, 0);
         renderBarChart(
-          "chartCoverage",
+          "chartAsset",
           [
             { label: "Stocks SI", value: stk, color: "#059669" },
             { label: "Building SI", value: bld, color: "#0284c7" },
-            { label: "Plant & Machinery SI", value: mac, color: "#d97706" }
+            { label: "Plant & Machinery SI", value: pm, color: "#d97706" }
           ],
           item => item.color,
           formatINRShort
         );
-
-        // 4. Validity Donut
-        const statusCounts = { Active: 0, Expired: 0, Upcoming: 0 };
-        rows.forEach(p => { statusCounts[p.validity] = (statusCounts[p.validity] || 0) + 1; });
-        renderDonutChart("chartStatus", [
-          { label: "Active", value: statusCounts.Active, color: "#059669" },
-          { label: "Expired", value: statusCounts.Expired, color: "#dc2626" },
-          { label: "Upcoming", value: statusCounts.Upcoming, color: "#0284c7" }
-        ]);
       }
 
-      function renderTable(rows) {
+      const typeBadgeClass = {
+        Fire: "badge-fire",
+        Burglary: "badge-burglary",
+        Package: "badge-package",
+        Marine: "badge-marine",
+        WC: "badge-wc"
+      };
+
+      const statusBadgeClass = {
+        Active: "status-active",
+        Expired: "status-expired",
+        Upcoming: "status-upcoming"
+      };
+
+      function renderRenewalsTable(renewals) {
+        const tbody = document.getElementById("renewalsBody");
+        document.getElementById("renewalsSubtitle").textContent =
+          `Window: ${getRenewalWindowLabel()} · ${renewals.length} polic${renewals.length === 1 ? "y" : "ies"} sorted soonest first`;
+
+        if (!renewals.length) {
+          tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:24px;color:#64748b;">No policies expiring in the selected Renewal Date Range.</td></tr>`;
+          return;
+        }
+
+        tbody.innerHTML = renewals.map(p => {
+          let urgClass = "urgency-low";
+          let daysText = `${p.daysRemaining}d left`;
+          if (p.daysRemaining < 0) {
+            urgClass = "urgency-high";
+            daysText = `Expired (${Math.abs(p.daysRemaining)}d ago)`;
+          } else if (p.daysRemaining <= 30) {
+            urgClass = "urgency-high";
+          } else if (p.daysRemaining <= 90) {
+            urgClass = "urgency-med";
+          }
+
+          return `
+            <tr class="data-row" data-sr="${p.sr}">
+              <td class="mono">${p.sr}</td>
+              <td><strong>${escapeHTML(p.insured)}</strong></td>
+              <td class="mono">${escapeHTML(p.policyNo)}</td>
+              <td>${escapeHTML(shortenInsurer(p.insurer))}</td>
+              <td><span class="badge ${typeBadgeClass[p.type] || ""}">${escapeHTML(p.type)}</span></td>
+              <td class="mono" style="white-space:nowrap;">${escapeHTML(p.endDate)}</td>
+              <td><span class="badge ${urgClass}">${escapeHTML(daysText)}</span></td>
+              <td><div class="loc-cell" title="${escapeHTML(p.location || "No fixed location")}">${escapeHTML(p.location || "—")}</div></td>
+              <td class="num" style="white-space:nowrap;"><strong>${escapeHTML(p.totalSI > 0 ? formatINRShort(p.totalSI) : "Not printed")}</strong></td>
+              <td><button type="button" class="btn btn-sm view-btn" data-sr="${p.sr}">View Details</button></td>
+            </tr>
+          `;
+        }).join("");
+
+        tbody.querySelectorAll("tr.data-row").forEach(tr => {
+          tr.addEventListener("click", () => {
+            const pol = POLICIES.find(x => x.sr === Number(tr.dataset.sr));
+            if (pol) openDrawer(pol);
+          });
+        });
+      }
+
+      function renderRegisterTable(rows) {
         const tbody = document.getElementById("registerBody");
         document.getElementById("filterCountText").innerHTML =
           `Showing <strong>${rows.length}</strong> of ${POLICIES.length} policies`;
@@ -1666,43 +2074,29 @@
           `${rows.length} record${rows.length === 1 ? "" : "s"}`;
 
         if (!rows.length) {
-          tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:32px;color:#64748b;">No policies match the selected filters.</td></tr>`;
+          tbody.innerHTML = `<tr><td colspan="11" style="text-align:center;padding:32px;color:#64748b;">No policies match the current filters.</td></tr>`;
           return;
         }
-
-        const badgeClass = {
-          Fire: "badge-fire",
-          Burglary: "badge-burglary",
-          Package: "badge-package",
-          Marine: "badge-marine",
-          WC: "badge-wc"
-        };
-
-        const statusClass = {
-          Active: "status-active",
-          Expired: "status-expired",
-          Upcoming: "status-upcoming"
-        };
 
         tbody.innerHTML = rows.map(p => `
           <tr class="data-row" data-sr="${p.sr}">
             <td class="mono">${p.sr}</td>
-            <td><strong>${escapeHTML(shortenInsurer(p.insurer))}</strong></td>
-            <td>${escapeHTML(p.insured)}</td>
+            <td><strong>${escapeHTML(p.insured)}</strong></td>
             <td class="mono">${escapeHTML(p.policyNo)}</td>
-            <td><span class="badge ${badgeClass[p.type] || ""}">${escapeHTML(p.type)}</span></td>
-            <td class="mono" style="white-space:nowrap;">${escapeHTML(p.startDate)} &rarr; ${escapeHTML(p.endDate)}</td>
-            <td><span class="badge ${statusClass[p.validity] || ""}">${escapeHTML(p.validity)}</span></td>
-            <td><div class="loc-cell" title="${escapeHTML(p.location)}">${escapeHTML(p.location)}</div></td>
-            <td class="num" style="white-space:nowrap;"><strong>${escapeHTML(formatINRShort(p.totalSI))}</strong></td>
-            <td><span class="badge" style="background:#fffbeb;color:#92400e;">${escapeHTML(p.status)}</span></td>
+            <td>${escapeHTML(shortenInsurer(p.insurer))}</td>
+            <td><span class="badge ${typeBadgeClass[p.type] || ""}">${escapeHTML(p.type)}</span></td>
+            <td class="mono" style="white-space:nowrap;">${escapeHTML(p.startDate)}</td>
+            <td class="mono" style="white-space:nowrap;">${escapeHTML(p.endDate)}</td>
+            <td><span class="badge ${statusBadgeClass[p.validity] || ""}">${escapeHTML(p.validity)}</span></td>
+            <td><div class="loc-cell" title="${escapeHTML(p.location || "No fixed location")}">${escapeHTML(p.location || "—")}</div></td>
+            <td class="num" style="white-space:nowrap;"><strong>${escapeHTML(p.totalSI > 0 ? formatINRShort(p.totalSI) : "Not printed")}</strong></td>
+            <td><button type="button" class="btn btn-sm view-btn" data-sr="${p.sr}">View Details</button></td>
           </tr>
         `).join("");
 
         tbody.querySelectorAll("tr.data-row").forEach(tr => {
           tr.addEventListener("click", () => {
-            const sr = Number(tr.dataset.sr);
-            const pol = POLICIES.find(x => x.sr === sr);
+            const pol = POLICIES.find(x => x.sr === Number(tr.dataset.sr));
             if (pol) openDrawer(pol);
           });
         });
@@ -1710,17 +2104,23 @@
 
       function renderAll() {
         const rows = getFilteredPolicies();
+        const renewals = getUpcomingRenewals(rows);
         renderChips();
-        renderKPIs(rows);
+        renderKPIs(rows, renewals);
         renderCharts(rows);
-        renderTable(rows);
+        renderRenewalsTable(renewals);
+        renderRegisterTable(rows);
       }
 
       // =====================================================================
-      // 7. DRAWER & CSV EXPORT
+      // 7. SLIDE-OVER DETAIL DRAWER
       // =====================================================================
       function openDrawer(p) {
-        document.getElementById("drawerMeta").textContent = `Policy #${p.sr} · ${p.policyNo}`;
+        const daysLabel = p.daysRemaining < 0
+          ? `Expired (${Math.abs(p.daysRemaining)} days ago)`
+          : `${p.daysRemaining} days remaining`;
+
+        document.getElementById("drawerMeta").textContent = `Sr. No. ${p.sr} · Policy #${p.policyNo}`;
         document.getElementById("drawerTitle").textContent = p.insured;
         document.getElementById("drawerBody").innerHTML = `
           <div class="detail-grid">
@@ -1737,31 +2137,42 @@
               <div class="detail-val">${escapeHTML(p.startDate)} to ${escapeHTML(p.endDate)}</div>
             </div>
             <div class="detail-box">
-              <div class="detail-label">Validity (vs ${REF_DATE})</div>
-              <div class="detail-val">${escapeHTML(p.validity)}</div>
+              <div class="detail-label">Validity / Renewal Status</div>
+              <div class="detail-val">${escapeHTML(p.validity)} &middot; ${escapeHTML(daysLabel)}</div>
+            </div>
+            <div class="detail-box full">
+              <div class="detail-label">Complete Sum Insured Breakdown</div>
+              <div class="si-mini-grid">
+                <div class="si-mini"><div class="detail-label">Building SI</div><div class="detail-val">${escapeHTML(formatINRFull(p.buildingSI))}</div></div>
+                <div class="si-mini"><div class="detail-label">F&amp;F SI</div><div class="detail-val">${escapeHTML(formatINRFull(p.ffSI))}</div></div>
+                <div class="si-mini"><div class="detail-label">P&amp;M SI</div><div class="detail-val">${escapeHTML(formatINRFull(p.pmSI))}</div></div>
+                <div class="si-mini"><div class="detail-label">Other SI</div><div class="detail-val">${escapeHTML(formatINRFull(p.otherSI))}</div></div>
+                <div class="si-mini"><div class="detail-label">Stocks SI</div><div class="detail-val">${escapeHTML(formatINRFull(p.stocksSI))}</div></div>
+                <div class="si-mini" style="background:#eef2ff;border-color:#c7d2fe;"><div class="detail-label" style="color:#4338ca;">Total SI</div><div class="detail-val" style="color:#312e81;">${escapeHTML(p.totalSI > 0 ? formatINRFull(p.totalSI) : "Not printed")}</div></div>
+              </div>
+            </div>
+            <div class="detail-box full">
+              <div class="detail-label">Risk Location</div>
+              <div class="detail-val">${escapeHTML(p.location || "No fixed risk location")}</div>
             </div>
             <div class="detail-box">
-              <div class="detail-label">Total Sum Insured</div>
-              <div class="detail-val">${escapeHTML(formatINRFull(p.totalSI))}</div>
+              <div class="detail-label">Occupancy Code</div>
+              <div class="detail-val">${escapeHTML(p.occCode || "—")}</div>
             </div>
             <div class="detail-box">
               <div class="detail-label">Review Status</div>
               <div class="detail-val">${escapeHTML(p.status)}</div>
             </div>
             <div class="detail-box full">
-              <div class="detail-label">Sum Insured Breakdown</div>
-              <div class="detail-val">${escapeHTML(p.siText)}</div>
+              <div class="detail-label">Occupancy Description</div>
+              <div class="detail-val">${escapeHTML(p.occDesc || "—")}</div>
             </div>
             <div class="detail-box full">
-              <div class="detail-label">Risk Location</div>
-              <div class="detail-val">${escapeHTML(p.location)}</div>
+              <div class="detail-label">Source File</div>
+              <div class="detail-val mono">${escapeHTML(p.sourceFile)}</div>
             </div>
             <div class="detail-box full">
-              <div class="detail-label">Occupancy</div>
-              <div class="detail-val">${escapeHTML(p.occupancy)}</div>
-            </div>
-            <div class="detail-box full">
-              <div class="detail-label">Notes</div>
+              <div class="detail-label">Review Notes</div>
               <div class="detail-val">${escapeHTML(p.notes || "—")}</div>
             </div>
           </div>
@@ -1775,21 +2186,209 @@
         document.getElementById("drawer").classList.remove("open");
       }
 
+      // =====================================================================
+      // 8. REAL MICROSOFT EXCEL XML SPREADSHEETML (.xls) & CSV EXPORTS
+      // =====================================================================
+      function buildExcelRow(cells, styleId) {
+        const xmlCells = cells.map(c => {
+          if (c && typeof c === "object" && "v" in c) {
+            const type = c.t || "String";
+            const st = c.s || styleId || "";
+            return `<Cell${st ? ` ss:StyleID="${st}"` : ""}><Data ss:Type="${type}">${escapeXML(c.v)}</Data></Cell>`;
+          }
+          const isNum = typeof c === "number" && Number.isFinite(c);
+          return `<Cell${styleId ? ` ss:StyleID="${styleId}"` : ""}><Data ss:Type="${isNum ? "Number" : "String"}">${escapeXML(c)}</Data></Cell>`;
+        }).join("");
+        return `<Row>${xmlCells}</Row>`;
+      }
+
+      function buildWorksheet(name, headers, dataRows) {
+        const safeName = name.slice(0, 31).replace(/[\\/?*[\]:]/g, " ");
+        const headerRow = buildExcelRow(headers, "Header");
+        const bodyRows = dataRows.map(r => buildExcelRow(r, "Cell")).join("");
+        return `
+          <Worksheet ss:Name="${escapeXML(safeName)}">
+            <Table>
+              ${headerRow}
+              ${bodyRows}
+            </Table>
+          </Worksheet>
+        `;
+      }
+
+      function downloadExcelWorkbook(filename, worksheetsXml) {
+        const xml = `<?xml version="1.0" encoding="UTF-8"?>
+<?mso-application progid="Excel.Sheet"?>
+<Workbook xmlns="urn:schemas-microsoft-com:office:spreadsheet"
+ xmlns:o="urn:schemas-microsoft-com:office:office"
+ xmlns:x="urn:schemas-microsoft-com:office:excel"
+ xmlns:ss="urn:schemas-microsoft-com:office:spreadsheet">
+  <Styles>
+    <Style ss:ID="Default" ss:Name="Normal">
+      <Font ss:FontName="Calibri" ss:Size="11"/>
+    </Style>
+    <Style ss:ID="Header">
+      <Font ss:FontName="Calibri" ss:Size="11" ss:Bold="1" ss:Color="#FFFFFF"/>
+      <Interior ss:Color="#4F46E5" ss:Pattern="Solid"/>
+      <Borders>
+        <Border ss:Position="Bottom" ss:LineStyle="Continuous" ss:Weight="1"/>
+      </Borders>
+    </Style>
+    <Style ss:ID="Cell">
+      <Font ss:FontName="Calibri" ss:Size="10"/>
+      <Alignment ss:Vertical="Top" ss:WrapText="1"/>
+    </Style>
+    <Style ss:ID="Currency">
+      <Font ss:FontName="Calibri" ss:Size="10"/>
+      <NumberFormat ss:Format="#,##0"/>
+    </Style>
+  </Styles>
+  ${worksheetsXml.join("\n")}
+</Workbook>`;
+
+        const blob = new Blob([xml], { type: "application/vnd.ms-excel;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = filename;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+      }
+
+      function exportAllReportsExcel() {
+        const rows = getFilteredPolicies();
+        const renewals = getUpcomingRenewals(rows);
+        const totalSI = rows.reduce((s, p) => s + p.totalSI, 0);
+        const totalStocksSI = rows.reduce((s, p) => s + p.stocksSI, 0);
+        const activeCount = rows.filter(p => p.validity === "Active").length;
+        const expiredCount = rows.filter(p => p.validity === "Expired").length;
+        const upcomingCount = rows.filter(p => p.validity === "Upcoming").length;
+
+        // 1. Summary KPIs
+        const wsSummary = buildWorksheet(
+          "Summary KPIs",
+          ["Metric", "Value"],
+          [
+            ["Report Reference Date", TODAY_ISO],
+            ["Renewal Date Window Used", getRenewalWindowLabel()],
+            ["Total Filtered Policies", rows.length],
+            ["Active Policies", activeCount],
+            ["Expired Policies", expiredCount],
+            ["Upcoming Policies (Not Yet Started)", upcomingCount],
+            ["Upcoming Renewals in Selected Window", renewals.length],
+            ["Total Sum Insured (INR)", { v: totalSI, t: "Number", s: "Currency" }],
+            ["Total Stocks SI (INR)", { v: totalStocksSI, t: "Number", s: "Currency" }],
+            ["Total Building SI (INR)", { v: rows.reduce((s, p) => s + p.buildingSI, 0), t: "Number", s: "Currency" }],
+            ["Total P&M SI (INR)", { v: rows.reduce((s, p) => s + p.pmSI, 0), t: "Number", s: "Currency" }]
+          ]
+        );
+
+        // 2. Upcoming Renewals
+        const wsRenewals = buildWorksheet(
+          "Upcoming Renewals",
+          ["Sr. No.", "Insured Name", "Policy Number", "Insurer", "Policy Type", "Start Date", "End Date", "Days Remaining", "Risk Location", "Total SI (INR)", "Review Notes"],
+          renewals.map(p => [
+            p.sr, p.insured, p.policyNo, p.insurer, p.type, p.startDate, p.endDate,
+            p.daysRemaining, p.location, { v: p.totalSI, t: "Number", s: "Currency" }, p.notes
+          ])
+        );
+
+        // 3. Policy Register
+        const wsRegister = buildWorksheet(
+          "Policy Register",
+          [
+            "Sr. No.", "Insurer", "Insured Name", "Policy Number", "Policy Type",
+            "Start Date", "End Date", "Validity", "Days Remaining", "Risk Location",
+            "Occ Code", "Occ Desc", "Building SI", "F&F SI", "P&M SI", "Other SI",
+            "Stocks SI", "Total SI", "Source File", "Status", "Notes"
+          ],
+          rows.map(p => [
+            p.sr, p.insurer, p.insured, p.policyNo, p.type,
+            p.startDate, p.endDate, p.validity, p.daysRemaining, p.location,
+            p.occCode, p.occDesc,
+            { v: p.buildingSI, t: "Number", s: "Currency" },
+            { v: p.ffSI, t: "Number", s: "Currency" },
+            { v: p.pmSI, t: "Number", s: "Currency" },
+            { v: p.otherSI, t: "Number", s: "Currency" },
+            { v: p.stocksSI, t: "Number", s: "Currency" },
+            { v: p.totalSI, t: "Number", s: "Currency" },
+            p.sourceFile, p.status, p.notes
+          ])
+        );
+
+        // 4. By Insurer
+        const insAgg = new Map();
+        rows.forEach(p => {
+          const cur = insAgg.get(p.insurer) || { count: 0, active: 0, expired: 0, si: 0 };
+          cur.count += 1;
+          if (p.validity === "Active") cur.active += 1;
+          if (p.validity === "Expired") cur.expired += 1;
+          cur.si += p.totalSI;
+          insAgg.set(p.insurer, cur);
+        });
+        const wsInsurer = buildWorksheet(
+          "By Insurer",
+          ["Insurance Company", "Policy Count", "Active Count", "Expired Count", "Total SI (INR)"],
+          [...insAgg.entries()].map(([name, a]) => [
+            name, a.count, a.active, a.expired, { v: a.si, t: "Number", s: "Currency" }
+          ])
+        );
+
+        // 5. By Policy Type
+        const typeAgg = new Map();
+        rows.forEach(p => {
+          const cur = typeAgg.get(p.type) || { count: 0, si: 0 };
+          cur.count += 1;
+          cur.si += p.totalSI;
+          typeAgg.set(p.type, cur);
+        });
+        const wsType = buildWorksheet(
+          "By Policy Type",
+          ["Policy Type", "Policy Count", "Total SI (INR)", "% Share of Total SI"],
+          [...typeAgg.entries()].map(([type, a]) => [
+            type, a.count, { v: a.si, t: "Number", s: "Currency" },
+            totalSI > 0 ? `${((a.si / totalSI) * 100).toFixed(2)}%` : "0.00%"
+          ])
+        );
+
+        downloadExcelWorkbook(`insurance_all_reports_${TODAY_ISO}.xls`, [
+          wsSummary, wsRenewals, wsRegister, wsInsurer, wsType
+        ]);
+        showToast("Downloaded 5-sheet Excel Workbook (.xls)");
+      }
+
+      function exportRenewalsExcel() {
+        const renewals = getUpcomingRenewals(getBaseFilteredPolicies());
+        const wsRenewals = buildWorksheet(
+          "Upcoming Renewals",
+          ["Sr. No.", "Insured Name", "Policy Number", "Insurer", "Policy Type", "Start Date", "End Date", "Days Remaining", "Risk Location", "Total SI (INR)", "Review Notes"],
+          renewals.map(p => [
+            p.sr, p.insured, p.policyNo, p.insurer, p.type, p.startDate, p.endDate,
+            p.daysRemaining, p.location, { v: p.totalSI, t: "Number", s: "Currency" }, p.notes
+          ])
+        );
+        downloadExcelWorkbook(`upcoming_renewals_${TODAY_ISO}.xls`, [wsRenewals]);
+        showToast(`Exported ${renewals.length} upcoming renewal(s) to Excel`);
+      }
+
       function exportCSV() {
         const rows = getFilteredPolicies();
         const headers = [
-          "Sr", "Insurance Company", "Client Name", "Policy No", "Type",
-          "Start Date", "End Date", "Validity", "Risk Location", "Occupancy",
-          "Building SI", "Machinery SI", "Stocks SI", "Total SI", "Status", "Notes"
+          "Sr. No.", "Insurer", "Insured Name", "Policy Number", "Policy Type",
+          "Start Date", "End Date", "Validity", "Days Remaining", "Risk Location",
+          "Occ Code", "Occ Desc", "Building SI", "F&F SI", "P&M SI", "Other SI",
+          "Stocks SI", "Total SI", "Source File", "Status", "Notes"
         ];
         const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
         const lines = [
           headers.map(esc).join(","),
           ...rows.map(p => [
             p.sr, p.insurer, p.insured, p.policyNo, p.type,
-            p.startDate, p.endDate, p.validity, p.location, p.occupancy,
-            p.buildingSI ?? "", p.machinerySI ?? "", p.stocksSI ?? "", p.totalSI ?? "",
-            p.status, p.notes
+            p.startDate, p.endDate, p.validity, p.daysRemaining, p.location,
+            p.occCode, p.occDesc, p.buildingSI, p.ffSI, p.pmSI, p.otherSI,
+            p.stocksSI, p.totalSI, p.sourceFile, p.status, p.notes
           ].map(esc).join(","))
         ];
 
@@ -1797,7 +2396,7 @@
         const url = URL.createObjectURL(blob);
         const a = document.createElement("a");
         a.href = url;
-        a.download = `insurance_portfolio_${REF_DATE}.csv`;
+        a.download = `insurance_policy_register_${TODAY_ISO}.csv`;
         document.body.appendChild(a);
         a.click();
         a.remove();
@@ -1806,17 +2405,39 @@
       }
 
       // =====================================================================
-      // 8. INITIALIZATION
+      // 9. INITIALIZATION & EVENT BINDINGS
       // =====================================================================
       document.addEventListener("DOMContentLoaded", () => {
+        document.getElementById("refDatePill").textContent = `Today: ${TODAY_ISO}`;
         initDropdowns();
 
+        // Text search
         document.getElementById("searchInput").addEventListener("input", (e) => {
           state.search = e.target.value;
           renderAll();
         });
 
-        document.querySelectorAll(".header-actions .toggle-btn").forEach(btn => {
+        // Renewal date inputs
+        document.getElementById("renewalFrom").addEventListener("change", (e) => {
+          state.renewalFrom = e.target.value;
+          state.preset = "";
+          document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+          renderAll();
+        });
+        document.getElementById("renewalTo").addEventListener("change", (e) => {
+          state.renewalTo = e.target.value;
+          state.preset = "";
+          document.querySelectorAll(".preset-btn").forEach(b => b.classList.remove("active"));
+          renderAll();
+        });
+
+        // Renewal presets
+        document.querySelectorAll(".preset-btn").forEach(btn => {
+          btn.addEventListener("click", () => applyRenewalPreset(btn.dataset.preset));
+        });
+
+        // Quick validity toggles
+        document.querySelectorAll("[data-quick]").forEach(btn => {
           btn.addEventListener("click", () => {
             const mode = btn.dataset.quick;
             state.status.clear();
@@ -1828,13 +2449,13 @@
           });
         });
 
+        // Policy type chart metric toggle
         document.getElementById("typeMetricSI").addEventListener("click", () => {
           state.typeMetric = "si";
           document.getElementById("typeMetricSI").classList.add("active");
           document.getElementById("typeMetricCount").classList.remove("active");
           renderAll();
         });
-
         document.getElementById("typeMetricCount").addEventListener("click", () => {
           state.typeMetric = "count";
           document.getElementById("typeMetricCount").classList.add("active");
@@ -1842,6 +2463,7 @@
           renderAll();
         });
 
+        // Reset All
         document.getElementById("resetBtn").addEventListener("click", () => {
           state.search = "";
           state.insurer.clear();
@@ -1851,12 +2473,14 @@
           state.sortKey = "sr";
           state.sortDir = "asc";
           document.getElementById("searchInput").value = "";
+          applyRenewalPreset("all");
           dropdowns.forEach(d => d.sync());
           syncQuickToggleUI();
           renderAll();
-          showToast("Filters reset");
+          showToast("All filters reset");
         });
 
+        // Sorting
         document.querySelectorAll("th.sortable").forEach(th => {
           th.addEventListener("click", () => {
             const key = th.dataset.sort;
@@ -1870,10 +2494,15 @@
           });
         });
 
+        // Exports
+        document.getElementById("exportAllExcelBtn").addEventListener("click", exportAllReportsExcel);
+        document.getElementById("exportRenewalsExcelBtn").addEventListener("click", exportRenewalsExcel);
+        document.getElementById("exportRenewalsInlineBtn").addEventListener("click", exportRenewalsExcel);
         document.getElementById("exportCsvBtn").addEventListener("click", exportCSV);
+
+        // Drawer & global close handlers
         document.getElementById("drawerCloseBtn").addEventListener("click", closeDrawer);
         document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
-
         document.addEventListener("click", () => dropdowns.forEach(d => d.close()));
         document.addEventListener("keydown", (e) => {
           if (e.key === "Escape") {
