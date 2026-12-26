@@ -1,0 +1,1890 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Insurance Policy Portfolio Dashboard</title>
+  <style>
+    /* =====================================================================
+       DESIGN TOKENS & SELF-CONTAINED BASE STYLES
+       ===================================================================== */
+    :root {
+      --bg: #f1f5f9;
+      --surface: #ffffff;
+      --surface-subtle: #f8fafc;
+      --border: #e2e8f0;
+      --border-strong: #cbd5e1;
+      --text: #0f172a;
+      --text-muted: #64748b;
+      --primary: #4f46e5;
+      --primary-soft: #eef2ff;
+      --primary-border: #c7d2fe;
+      --success: #059669;
+      --success-soft: #ecfdf5;
+      --danger: #dc2626;
+      --danger-soft: #fef2f2;
+      --warning: #d97706;
+      --warning-soft: #fffbeb;
+      --info: #0284c7;
+      --info-soft: #f0f9ff;
+      --radius-sm: 8px;
+      --radius-md: 12px;
+      --radius-lg: 16px;
+      --shadow-sm: 0 1px 2px rgba(15, 23, 42, 0.05);
+      --shadow-md: 0 6px 18px rgba(15, 23, 42, 0.07);
+      --shadow-lg: 0 20px 45px rgba(15, 23, 42, 0.18);
+    }
+
+    *, *::before, *::after {
+      box-sizing: border-box;
+    }
+
+    html, body {
+      margin: 0;
+      padding: 0;
+      background: var(--bg);
+      color: var(--text);
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Inter, Helvetica, Arial, sans-serif;
+      font-size: 14px;
+      line-height: 1.45;
+      overflow-x: hidden;
+    }
+
+    .app-shell {
+      max-width: 1440px;
+      margin: 0 auto;
+      padding: 20px 16px 48px;
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    @media (min-width: 640px) {
+      .app-shell {
+        padding: 24px 24px 56px;
+      }
+    }
+
+    .card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-lg);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Header */
+    .header {
+      padding: 20px 22px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .header-left {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      min-width: 0;
+    }
+
+    .brand-icon {
+      width: 44px;
+      height: 44px;
+      border-radius: var(--radius-md);
+      background: linear-gradient(135deg, #4f46e5, #0284c7);
+      color: #fff;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+      box-shadow: 0 6px 14px rgba(79, 70, 229, 0.28);
+    }
+
+    .title {
+      margin: 0;
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: -0.02em;
+    }
+
+    .subtitle {
+      margin: 3px 0 0;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .header-actions {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .ref-pill {
+      font-size: 12px;
+      font-weight: 600;
+      color: #334155;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      padding: 7px 12px;
+      border-radius: 999px;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 7px;
+      padding: 8px 14px;
+      border-radius: var(--radius-md);
+      border: 1px solid var(--border);
+      background: var(--surface);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 600;
+      cursor: pointer;
+      transition: background 0.15s ease, border-color 0.15s ease, transform 0.08s ease;
+    }
+
+    .btn:hover {
+      background: var(--surface-subtle);
+      border-color: var(--border-strong);
+    }
+
+    .btn:active {
+      transform: scale(0.98);
+    }
+
+    .btn-primary {
+      background: var(--primary);
+      border-color: var(--primary);
+      color: #fff;
+    }
+
+    .btn-primary:hover {
+      background: #4338ca;
+      border-color: #4338ca;
+    }
+
+    /* Quick Toggle Bar */
+    .quick-toggle-group {
+      display: inline-flex;
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 3px;
+      gap: 2px;
+    }
+
+    .toggle-btn {
+      border: none;
+      background: transparent;
+      color: var(--text-muted);
+      font-size: 12.5px;
+      font-weight: 600;
+      padding: 6px 12px;
+      border-radius: var(--radius-sm);
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+
+    .toggle-btn.active {
+      background: var(--surface);
+      color: var(--primary);
+      box-shadow: var(--shadow-sm);
+    }
+
+    /* Filters */
+    .filters-card {
+      padding: 18px 20px;
+    }
+
+    .filters-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 12px;
+      align-items: end;
+    }
+
+    @media (min-width: 640px) {
+      .filters-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1024px) {
+      .filters-grid {
+        grid-template-columns: 2.2fr 1.6fr 2fr 1.3fr 1.3fr auto;
+      }
+    }
+
+    .field-label {
+      display: block;
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--text-muted);
+      margin-bottom: 6px;
+    }
+
+    .search-wrap {
+      position: relative;
+    }
+
+    .search-icon {
+      position: absolute;
+      left: 11px;
+      top: 50%;
+      transform: translateY(-50%);
+      color: var(--text-muted);
+      pointer-events: none;
+    }
+
+    .input {
+      width: 100%;
+      height: 38px;
+      padding: 0 12px 0 34px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 13px;
+      outline: none;
+      transition: border-color 0.15s ease, box-shadow 0.15s ease;
+    }
+
+    .input:focus {
+      border-color: var(--primary);
+      background: #fff;
+      box-shadow: 0 0 0 3px rgba(79, 70, 229, 0.14);
+    }
+
+    /* Custom Multi-Select Dropdown */
+    .ms-root {
+      position: relative;
+    }
+
+    .ms-trigger {
+      width: 100%;
+      height: 38px;
+      padding: 0 11px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      background: var(--surface-subtle);
+      color: var(--text);
+      font-size: 13px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+      transition: border-color 0.15s ease, background 0.15s ease;
+    }
+
+    .ms-trigger:hover {
+      background: #f1f5f9;
+      border-color: var(--border-strong);
+    }
+
+    .ms-trigger.has-selection {
+      border-color: var(--primary);
+      background: var(--primary-soft);
+      color: #312e81;
+      font-weight: 600;
+    }
+
+    .ms-text {
+      overflow: hidden;
+      text-overflow: ellipsis;
+      white-space: nowrap;
+    }
+
+    .ms-badge {
+      background: var(--primary);
+      color: #fff;
+      font-size: 11px;
+      font-weight: 700;
+      padding: 1px 6px;
+      border-radius: 999px;
+      flex-shrink: 0;
+    }
+
+    .ms-panel {
+      display: none;
+      position: absolute;
+      top: calc(100% + 6px);
+      left: 0;
+      min-width: 240px;
+      width: 100%;
+      background: var(--surface);
+      border: 1px solid var(--border-strong);
+      border-radius: var(--radius-md);
+      box-shadow: var(--shadow-lg);
+      z-index: 60;
+      overflow: hidden;
+    }
+
+    .ms-panel.open {
+      display: block;
+    }
+
+    .ms-search-box {
+      padding: 8px;
+      border-bottom: 1px solid var(--border);
+      background: var(--surface-subtle);
+    }
+
+    .ms-search-input {
+      width: 100%;
+      height: 32px;
+      padding: 0 10px;
+      border: 1px solid var(--border);
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      outline: none;
+      background: #fff;
+    }
+
+    .ms-search-input:focus {
+      border-color: var(--primary);
+    }
+
+    .ms-actions {
+      display: flex;
+      justify-content: space-between;
+      padding: 6px 10px;
+      border-bottom: 1px solid var(--border);
+      background: #fafafa;
+      font-size: 11.5px;
+      font-weight: 600;
+    }
+
+    .ms-action-btn {
+      border: none;
+      background: transparent;
+      color: var(--primary);
+      cursor: pointer;
+      padding: 2px 4px;
+      font-weight: 600;
+    }
+
+    .ms-action-btn.muted {
+      color: var(--text-muted);
+    }
+
+    .ms-options {
+      max-height: 220px;
+      overflow-y: auto;
+      padding: 6px;
+    }
+
+    .ms-option {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 8px;
+      border-radius: var(--radius-sm);
+      font-size: 12.5px;
+      cursor: pointer;
+      color: var(--text);
+    }
+
+    .ms-option:hover {
+      background: var(--surface-subtle);
+    }
+
+    .ms-option.checked {
+      background: var(--primary-soft);
+      font-weight: 600;
+      color: #312e81;
+    }
+
+    .ms-option input[type="checkbox"] {
+      width: 15px;
+      height: 15px;
+      accent-color: var(--primary);
+      cursor: pointer;
+      flex-shrink: 0;
+    }
+
+    .filter-footer {
+      margin-top: 14px;
+      padding-top: 12px;
+      border-top: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      font-size: 12.5px;
+      color: var(--text-muted);
+    }
+
+    .chips-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 6px;
+      align-items: center;
+    }
+
+    .chip {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 3px 10px;
+      border-radius: 999px;
+      background: var(--primary-soft);
+      color: #3730a3;
+      border: 1px solid var(--primary-border);
+      font-size: 12px;
+      font-weight: 600;
+      cursor: pointer;
+    }
+
+    .chip:hover {
+      background: #e0e7ff;
+    }
+
+    .review-pill {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--warning-soft);
+      color: #92400e;
+      border: 1px solid #fde68a;
+      font-size: 12px;
+      font-weight: 600;
+    }
+
+    /* KPI Grid */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(1, 1fr);
+      gap: 14px;
+    }
+
+    @media (min-width: 640px) {
+      .kpi-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    @media (min-width: 1180px) {
+      .kpi-grid {
+        grid-template-columns: repeat(5, 1fr);
+      }
+    }
+
+    .kpi-card {
+      padding: 16px 18px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .kpi-label {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+    }
+
+    .kpi-value {
+      font-size: 23px;
+      font-weight: 800;
+      letter-spacing: -0.02em;
+      color: var(--text);
+    }
+
+    .kpi-sub {
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    /* Charts Grid */
+    .charts-grid {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 16px;
+    }
+
+    @media (min-width: 1024px) {
+      .charts-grid {
+        grid-template-columns: repeat(2, 1fr);
+      }
+    }
+
+    .chart-card {
+      padding: 18px 20px;
+    }
+
+    .chart-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+      margin-bottom: 14px;
+    }
+
+    .chart-title {
+      margin: 0;
+      font-size: 15px;
+      font-weight: 700;
+    }
+
+    .chart-sub {
+      margin: 2px 0 0;
+      font-size: 12px;
+      color: var(--text-muted);
+    }
+
+    .chart-body {
+      width: 100%;
+      min-height: 240px;
+    }
+
+    /* Table */
+    .table-card {
+      overflow: hidden;
+    }
+
+    .table-head {
+      padding: 16px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+
+    .table-scroll {
+      width: 100%;
+      overflow-x: auto;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      min-width: 1120px;
+    }
+
+    th {
+      background: var(--surface-subtle);
+      color: var(--text-muted);
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      user-select: none;
+      white-space: nowrap;
+    }
+
+    th.sortable {
+      cursor: pointer;
+    }
+
+    th.sortable:hover {
+      color: var(--text);
+      background: #eef2f6;
+    }
+
+    th.num, td.num {
+      text-align: right;
+    }
+
+    td {
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      font-size: 13px;
+      vertical-align: top;
+      color: var(--text);
+    }
+
+    tbody tr.data-row {
+      cursor: pointer;
+      transition: background 0.12s ease;
+    }
+
+    tbody tr.data-row:hover {
+      background: #f8fafc;
+    }
+
+    .mono {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+      font-size: 12px;
+      color: #334155;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      padding: 2px 9px;
+      border-radius: 999px;
+      font-size: 11.5px;
+      font-weight: 700;
+      white-space: nowrap;
+    }
+
+    .badge-fire { background: #eef2ff; color: #3730a3; }
+    .badge-burglary { background: #fef3c7; color: #92400e; }
+    .badge-package { background: #e0f2fe; color: #075985; }
+    .badge-marine { background: #d1fae5; color: #065f46; }
+    .badge-wc { background: #ede9fe; color: #5b21b6; }
+
+    .status-active { background: var(--success-soft); color: #065f46; border: 1px solid #a7f3d0; }
+    .status-expired { background: var(--danger-soft); color: #991b1b; border: 1px solid #fecaca; }
+    .status-upcoming { background: var(--info-soft); color: #075985; border: 1px solid #bae6fd; }
+
+    .loc-cell {
+      max-width: 260px;
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+      color: #334155;
+    }
+
+    .muted {
+      color: var(--text-muted);
+      font-size: 12px;
+    }
+
+    /* Slide-over Drawer */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(15, 23, 42, 0.45);
+      z-index: 90;
+      display: none;
+    }
+
+    .drawer-backdrop.open {
+      display: block;
+    }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      right: 0;
+      width: min(520px, 100vw);
+      height: 100vh;
+      background: var(--surface);
+      box-shadow: var(--shadow-lg);
+      z-index: 100;
+      transform: translateX(100%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+
+    .drawer.open {
+      transform: translateX(0);
+    }
+
+    .drawer-head {
+      padding: 18px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+    }
+
+    .drawer-body {
+      padding: 20px;
+      overflow-y: auto;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+      flex: 1;
+    }
+
+    .detail-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+    }
+
+    .detail-box {
+      background: var(--surface-subtle);
+      border: 1px solid var(--border);
+      border-radius: var(--radius-md);
+      padding: 12px;
+    }
+
+    .detail-box.full {
+      grid-column: 1 / -1;
+    }
+
+    .detail-label {
+      font-size: 11px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.05em;
+      color: var(--text-muted);
+      margin-bottom: 4px;
+    }
+
+    .detail-val {
+      font-size: 13px;
+      font-weight: 600;
+      color: var(--text);
+      word-break: break-word;
+    }
+
+    /* Toast */
+    .toast {
+      position: fixed;
+      bottom: 20px;
+      left: 50%;
+      transform: translateX(-50%) translateY(20px);
+      background: #0f172a;
+      color: #fff;
+      padding: 10px 16px;
+      border-radius: 999px;
+      font-size: 13px;
+      font-weight: 600;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.2s ease, transform 0.2s ease;
+      z-index: 120;
+    }
+
+    .toast.show {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+  </style>
+</head>
+<body>
+  <div class="app-shell">
+    <!-- Header -->
+    <header class="card header">
+      <div class="header-left">
+        <div class="brand-icon" aria-hidden="true">
+          <svg width="22" height="22" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M12 3l8 4v6c0 5-3.5 8.5-8 9-4.5-.5-8-4-8-9V7l8-4z" />
+          </svg>
+        </div>
+        <div>
+          <h1 class="title">Insurance Policy Portfolio Dashboard</h1>
+          <p class="subtitle">Source: <code>insurance_pdf_extractor</code> (Insurance Policy Data tab) &middot; 12 Embedded Policies</p>
+        </div>
+      </div>
+      <div class="header-actions">
+        <div class="quick-toggle-group" role="group" aria-label="Quick validity toggle">
+          <button type="button" class="toggle-btn active" data-quick="all">All (12)</button>
+          <button type="button" class="toggle-btn" data-quick="Active">Active</button>
+          <button type="button" class="toggle-btn" data-quick="Expired">Expired</button>
+        </div>
+        <span class="ref-pill">Ref Date: 2026-12-26</span>
+        <button type="button" class="btn btn-primary" id="exportCsvBtn">Export CSV</button>
+      </div>
+    </header>
+
+    <!-- Filter Bar -->
+    <section class="card filters-card" aria-label="Portfolio filters">
+      <div class="filters-grid">
+        <div>
+          <label class="field-label" for="searchInput">Search</label>
+          <div class="search-wrap">
+            <svg class="search-icon" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+              <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35M17 11a6 6 0 11-12 0 6 6 0 0112 0z" />
+            </svg>
+            <input id="searchInput" class="input" type="text" placeholder="Client, policy #, location, occupancy, notes..." />
+          </div>
+        </div>
+
+        <div id="msInsurer"></div>
+        <div id="msClient"></div>
+        <div id="msType"></div>
+        <div id="msStatus"></div>
+
+        <div>
+          <button type="button" class="btn" id="resetBtn" style="height:38px;width:100%;">Reset</button>
+        </div>
+      </div>
+
+      <div class="filter-footer">
+        <div class="chips-wrap">
+          <span id="filterCountText">Showing <strong>12</strong> of 12 policies</span>
+          <div id="activeChips" class="chips-wrap"></div>
+        </div>
+        <span class="review-pill">All 12 policies flagged "Needs review"</span>
+      </div>
+    </section>
+
+    <!-- KPI Cards -->
+    <section class="kpi-grid" aria-label="Key metrics">
+      <div class="card kpi-card">
+        <div class="kpi-label">Total Sum Insured</div>
+        <div class="kpi-value" id="kpiTotalSI">₹0</div>
+        <div class="kpi-sub" id="kpiTotalSISub">Across reported policies</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Active Policies</div>
+        <div class="kpi-value" id="kpiActive">0</div>
+        <div class="kpi-sub" id="kpiActiveSub">As of 2026-12-26</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Expired Policies</div>
+        <div class="kpi-value" id="kpiExpired">0</div>
+        <div class="kpi-sub" id="kpiExpiredSub">Period ended</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Missing Total SI</div>
+        <div class="kpi-value" id="kpiMissingSI">0</div>
+        <div class="kpi-sub">Burglary / WC unprinted</div>
+      </div>
+      <div class="card kpi-card">
+        <div class="kpi-label">Unique Clients</div>
+        <div class="kpi-value" id="kpiClients">0</div>
+        <div class="kpi-sub" id="kpiInsurersSub">0 insurers</div>
+      </div>
+    </section>
+
+    <!-- Inline SVG Charts -->
+    <section class="charts-grid" aria-label="Portfolio charts">
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Sum Insured by Insurer</h2>
+            <p class="chart-sub">Reported Total SI (INR)</p>
+          </div>
+        </div>
+        <div class="chart-body" id="chartInsurer"></div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Policy Type Breakdown</h2>
+            <p class="chart-sub">Toggle between Total SI and Policy Count</p>
+          </div>
+          <div class="quick-toggle-group" role="group" aria-label="Policy type metric">
+            <button type="button" class="toggle-btn active" id="typeMetricSI">Total SI</button>
+            <button type="button" class="toggle-btn" id="typeMetricCount">Count</button>
+          </div>
+        </div>
+        <div class="chart-body" id="chartType"></div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Coverage Component Mix</h2>
+            <p class="chart-sub">Building, Plant &amp; Machinery, and Stocks SI</p>
+          </div>
+        </div>
+        <div class="chart-body" id="chartCoverage"></div>
+      </div>
+
+      <div class="card chart-card">
+        <div class="chart-head">
+          <div>
+            <h2 class="chart-title">Validity Status</h2>
+            <p class="chart-sub">Active, Expired, and Upcoming policies</p>
+          </div>
+        </div>
+        <div class="chart-body" id="chartStatus"></div>
+      </div>
+    </section>
+
+    <!-- Policy Register Table -->
+    <section class="card table-card" aria-label="Policy Register">
+      <div class="table-head">
+        <div>
+          <h2 class="chart-title">Policy Register</h2>
+          <p class="chart-sub">Click any row to inspect full policy details in the drawer</p>
+        </div>
+        <span class="muted" id="tableCountLabel">12 records</span>
+      </div>
+      <div class="table-scroll">
+        <table>
+          <thead>
+            <tr>
+              <th class="sortable" data-sort="sr">#</th>
+              <th class="sortable" data-sort="insurer">Insurance Company</th>
+              <th class="sortable" data-sort="insured">Client Name</th>
+              <th class="sortable" data-sort="policyNo">Policy No.</th>
+              <th class="sortable" data-sort="type">Type</th>
+              <th class="sortable" data-sort="startDate">Period</th>
+              <th class="sortable" data-sort="validity">Validity</th>
+              <th class="sortable" data-sort="location">Risk Location</th>
+              <th class="sortable num" data-sort="totalSI">Total SI</th>
+              <th class="sortable" data-sort="status">Review</th>
+            </tr>
+          </thead>
+          <tbody id="registerBody"></tbody>
+        </table>
+      </div>
+    </section>
+  </div>
+
+  <!-- Slide-over Detail Drawer -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="Policy details">
+    <div class="drawer-head">
+      <div>
+        <div class="muted" id="drawerMeta">Policy #</div>
+        <h2 class="chart-title" id="drawerTitle" style="margin-top:2px;">Client Name</h2>
+      </div>
+      <button type="button" class="btn" id="drawerCloseBtn">Close</button>
+    </div>
+    <div class="drawer-body" id="drawerBody"></div>
+  </aside>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      const REF_DATE = "2026-12-26"; // YYYY-MM-DD
+
+      // =====================================================================
+      // 1. EMBEDDED VERBATIM DATA (12 POLICIES)
+      // =====================================================================
+      const RAW_POLICIES = [
+        {
+          sr: 1,
+          insurer: "TATA AIG General Insurance Company Limited",
+          insured: "KALPANA INDUSTRIES",
+          policyNo: "5130028844",
+          startDate: "08-12-2026",
+          endDate: "07-12-2027",
+          location: "KALPANA AGRI COMMODITIES MARKET,GUMTHALA, KAMPTEE, DIST. NAGPUR,,,441104,MAUDA,NAGPUR",
+          occupancy: "Cotton Gin and Press Houses",
+          siText: "Building SI: 35000000, Plant & Machinery SI: 35000000, Total SI: 70000000",
+          buildingSI: 35000000,
+          machinerySI: 35000000,
+          stocksSI: null,
+          totalSI: 70000000,
+          type: "Package",
+          status: "Needs review",
+          notes: "Package policy: Fire section only"
+        },
+        {
+          sr: 2,
+          insurer: "The New India Assurance Co. Ltd.",
+          insured: "M/S KALPANA INDUSTRIES",
+          policyNo: "16010011269600000105",
+          startDate: "29-12-2026",
+          endDate: "28-12-2027",
+          location: "KALPANA AGRI INDUSTRIES PVT LTD GODOWN NO 1,2,3,4,5,6,7 SURVEY NO 671 VILAGE WADODA, KAMTEE NAGPUR 441001",
+          occupancy: "4002 | Storage of Category I hazardous Goods subject to warranty that goods listed in..",
+          siText: "Stocks SI: 100000000, Total SI: 100000000",
+          buildingSI: null,
+          machinerySI: null,
+          stocksSI: 100000000,
+          totalSI: 100000000,
+          type: "Fire",
+          status: "Needs review",
+          notes: "Occupancy description is cut off in the PDF itself"
+        },
+        {
+          sr: 3,
+          insurer: "The New India Assurance Co. Ltd.",
+          insured: "SHREEKRISHNA COTTON CO",
+          policyNo: "16010011268700000391",
+          startDate: "01-12-2026",
+          endDate: "31-08-2027",
+          location: "BELONGING TO MR.JAIPRAKASH CHANDAK, MR.NARENDRA CHANDAK, MRS.RAMADEVI CHANDAK, KASARA NO.446/1 NH.NO.69, MALEGAON(TN), TAS AONER,DIST- NAGPUR 441107",
+          occupancy: "4002 | Storage of Category I hazardous Goods subject to warranty that goods listed in..",
+          siText: "Stocks SI: 30000000, Total SI: 30000000",
+          buildingSI: null,
+          machinerySI: null,
+          stocksSI: 30000000,
+          totalSI: 30000000,
+          type: "Fire",
+          status: "Needs review",
+          notes: "Occupancy description is cut off in the PDF itself"
+        },
+        {
+          sr: 4,
+          insurer: "The New India Assurance Co. Ltd.",
+          insured: "SHRI BALAJI GINNING FACTORY",
+          policyNo: "16010011238000000309",
+          startDate: "26-12-2023",
+          endDate: "25-12-2024",
+          location: "1. TIRUPATI INDUSTRIES NANDGAON HINGHANGHAT DIST WARDHA 442301 2. VENKTESH INDUSTRIES NANDGAON HINGHANGHAT DISST WARDHA 442301 3. BALAJI GINNING FACTORY CENTRAL GODOWN BUILDING NANDGAON HINGHNGHAT DISST WARDHA 442301",
+          occupancy: "2138 | Oil Mills (Vegetable)",
+          siText: "Stocks SI: 30000000, Total SI: 30000000",
+          buildingSI: null,
+          machinerySI: null,
+          stocksSI: 30000000,
+          totalSI: 30000000,
+          type: "Fire",
+          status: "Needs review",
+          notes: "Stocks insured on floater basis across locations; Policy period has ended"
+        },
+        {
+          sr: 5,
+          insurer: "The New India Assurance Co. Ltd.",
+          insured: "MOHATA INDUSTRIES LIMITED",
+          policyNo: "16010046260100000221",
+          startDate: "14-12-2026",
+          endDate: "13-12-2027",
+          location: "DILIP GOVERDAN RATHI GODOWN KASARA NO 60/1/A BORGAON [NANDGAON], TAH HINGANGHAT, DIST. WARDHA.-442301",
+          occupancy: "Burglary",
+          siText: "Stocks SI: 100000000, Total SI: null",
+          buildingSI: null,
+          machinerySI: null,
+          stocksSI: 100000000,
+          totalSI: null,
+          type: "Burglary",
+          status: "Needs review",
+          notes: "Burglary policy; Total SI is not printed; check stock amount against the endorsement line"
+        },
+        {
+          sr: 6,
+          insurer: "The New India Assurance Co. Ltd.",
+          insured: "M/S SHRINIWAS WAREHOUSE PROP GOVIND GOPALDAS RATHI",
+          policyNo: "16010011269600000089",
+          startDate: "20-11-2026",
+          endDate: "19-11-2027",
+          location: "SHRINIWAS WAREHOUSE, GODOWN NO.1,2,3 &4,SURVEY NO. 236, MOUZA- NANDGAON , TAHSIL-HINGANGHAT, DIST- WARDHA. 442301",
+          occupancy: "4002 | Storage of Category I hazardous Goods subject to warranty that goods listed in..",
+          siText: "Stocks SI: 130000000, Total SI: 130000000",
+          buildingSI: null,
+          machinerySI: null,
+          stocksSI: 130000000,
+          totalSI: 130000000,
+          type: "Fire",
+          status: "Needs review",
+          notes: "Occupancy description is cut off in the PDF itself"
+        },
+        {
+          sr: 7,
+          insurer: "National Insurance Company Limited",
+          insured: "GIRIRAJ COTTON INDUSTRIES",
+          policyNo: "281300112610000440",
+          startDate: "16-12-2026",
+          endDate: "15-12-2027",
+          location: "1-KHASARA NO 279/2 MOUZA AAMDI VILLAGE,TEHSIL PARSHIONI DIST- NAGPUR,Maharashtra,Nagpur,Nagpur - District Others,441105",
+          occupancy: "2063 | Cotton Gin and Press Houses",
+          siText: "Building SI: 80000000, Plant & Machinery SI: 80000000, Stocks SI: 400000000, Total SI: 560000000",
+          buildingSI: 80000000,
+          machinerySI: 80000000,
+          stocksSI: 400000000,
+          totalSI: 560000000,
+          type: "Fire",
+          status: "Needs review",
+          notes: ""
+        },
+        {
+          sr: 8,
+          insurer: "TATA AIG General Insurance Company Limited",
+          insured: "AASHAPURA AGRO INDUSTRIES",
+          policyNo: "5190025216",
+          startDate: "21-12-2026",
+          endDate: "20-12-2027",
+          location: "Coverage provided is for \"All over India\" ALL OVER MAHARASHTRA,, , , , WARORA, 442907, CHANDRAPUR, MAHARASHTRA, INDIA",
+          occupancy: "Work related to Oil Mill",
+          siText: "Total SI: null",
+          buildingSI: null,
+          machinerySI: null,
+          stocksSI: null,
+          totalSI: null,
+          type: "WC",
+          status: "Needs review",
+          notes: "Employees Compensation: liability limit is not a property sum insured"
+        },
+        {
+          sr: 9,
+          insurer: "TATA AIG General Insurance Company Limited",
+          insured: "KRISHNA COTTON INDUSTRIES",
+          policyNo: "6539914453",
+          startDate: "17-12-2026",
+          endDate: "16-12-2027",
+          location: "Marine open policy",
+          occupancy: "Marine open policy",
+          siText: "Total SI: 50000000",
+          buildingSI: null,
+          machinerySI: null,
+          stocksSI: null,
+          totalSI: 50000000,
+          type: "Marine",
+          status: "Needs review",
+          notes: "Marine open policy: Total SI is the initial sum insured; no fixed risk location"
+        },
+        {
+          sr: 10,
+          insurer: "Oriental Insurance Company Limited",
+          insured: "M/S VIRBA INDUSTRIES",
+          policyNo: "181100/11/2026/667",
+          startDate: "05-01-2026",
+          endDate: "04-08-2026",
+          location: "R P AGRO WAREHOUSING GODOWN NO. 1, SURVEY NO. 162/1/A/1/1/2/1 & 162/1/A/1/1/2/2, MOUZA-KADAJANA, TAH-HINGANGHAT, DIST-WARDHA MAHARASHTRA WARDHA 442301 WARDHA",
+          occupancy: "Material stored in Godown and Silos - Storage of Category I hazardous Goods",
+          siText: "Stocks SI: 40000000, Total SI: 40000000",
+          buildingSI: null,
+          machinerySI: null,
+          stocksSI: 40000000,
+          totalSI: 40000000,
+          type: "Fire",
+          status: "Needs review",
+          notes: "OCR used; Policy period has ended"
+        },
+        {
+          sr: 11,
+          insurer: "Oriental Insurance Company Limited",
+          insured: "M/S VIRBA INDUSTRIES",
+          policyNo: "181100/48/2026/4047",
+          startDate: "05-01-2026",
+          endDate: "04-08-2026",
+          location: "R P AGRO WAREHOUSING GODOWN NO. 1, SURVEY NO. 162/1/A/1/1/2/1 & 162/1/A/1/1/2/2, MOUZA-KADAJANA, TAH- HINGANGHAT, DIST- WARDHA,WARDHA- 442301,MAHARASHTRA",
+          occupancy: "Burglary",
+          siText: "Stocks SI: 40000000, Total SI: 40000000",
+          buildingSI: null,
+          machinerySI: null,
+          stocksSI: 40000000,
+          totalSI: 40000000,
+          type: "Burglary",
+          status: "Needs review",
+          notes: "Burglary first-loss policy; First loss 25%: Indian Rupees One Crore Only in words; Policy period has ended"
+        },
+        {
+          sr: 12,
+          insurer: "The New India Assurance Co. Ltd.",
+          insured: "M/S KHUSHI TRADERS",
+          policyNo: "16010011268700000417",
+          startDate: "17-12-2026",
+          endDate: "16-03-2027",
+          location: "G.NO.3 VIDHARBA NAGRIKRIK SAHAKARI PATH SANSTHA N. H. 347-A WARDHA HIGHWAY ROAD MOUZA KAWADGHT S. NO 673,,67/4 KAWADGHAT WARDHA ROAD 442301",
+          occupancy: "4002 | Storage of Category I hazardous Goods subject to warranty that goods listed in..",
+          siText: "Stocks SI: 5000000, Total SI: 5000000",
+          buildingSI: null,
+          machinerySI: null,
+          stocksSI: 5000000,
+          totalSI: 5000000,
+          type: "Fire",
+          status: "Needs review",
+          notes: "Occupancy description is cut off in the PDF itself"
+        }
+      ];
+
+      // =====================================================================
+      // 2. DATE & INR FORMATTING HELPERS
+      // =====================================================================
+      function parseDMY(str) {
+        const [d, m, y] = str.split("-").map(Number);
+        return new Date(Date.UTC(y, m - 1, d));
+      }
+
+      const REF_UTC = parseDMY("26-12-2026");
+
+      function computeValidity(startStr, endStr) {
+        const start = parseDMY(startStr);
+        const end = parseDMY(endStr);
+        if (REF_UTC < start) return "Upcoming";
+        if (REF_UTC > end) return "Expired";
+        return "Active";
+      }
+
+      function formatINRShort(amount) {
+        if (amount == null || Number.isNaN(amount)) return "Not printed";
+        const abs = Math.abs(amount);
+        const sign = amount < 0 ? "-" : "";
+        if (abs >= 1e7) return `${sign}₹${(abs / 1e7).toFixed(2)} Cr`;
+        if (abs >= 1e5) return `${sign}₹${(abs / 1e5).toFixed(2)} L`;
+        return `${sign}₹${abs.toLocaleString("en-IN")}`;
+      }
+
+      function formatINRFull(amount) {
+        if (amount == null || Number.isNaN(amount)) return "Not printed";
+        return "₹" + Number(amount).toLocaleString("en-IN");
+      }
+
+      function shortenInsurer(name) {
+        if (name.includes("TATA AIG")) return "TATA AIG";
+        if (name.includes("New India")) return "New India Assurance";
+        if (name.includes("National Insurance")) return "National Insurance";
+        if (name.includes("Oriental")) return "Oriental Insurance";
+        return name;
+      }
+
+      function escapeHTML(str) {
+        return String(str ?? "")
+          .replace(/&/g, "&amp;")
+          .replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;")
+          .replace(/"/g, "&quot;");
+      }
+
+      function showToast(msg) {
+        const el = document.getElementById("toast");
+        el.textContent = msg;
+        el.classList.add("show");
+        clearTimeout(showToast._t);
+        showToast._t = setTimeout(() => el.classList.remove("show"), 2200);
+      }
+
+      const POLICIES = RAW_POLICIES.map(p => ({
+        ...p,
+        startUTC: parseDMY(p.startDate).getTime(),
+        endUTC: parseDMY(p.endDate).getTime(),
+        validity: computeValidity(p.startDate, p.endDate)
+      }));
+
+      // =====================================================================
+      // 3. FILTER STATE & MULTI-SELECT DROPDOWN ENGINE
+      // =====================================================================
+      const state = {
+        search: "",
+        insurer: new Set(),
+        client: new Set(),
+        type: new Set(),
+        status: new Set(),
+        sortKey: "sr",
+        sortDir: "asc",
+        typeMetric: "si" // 'si' | 'count'
+      };
+
+      const dropdowns = [];
+
+      function createMultiSelect({ mountId, label, allLabel, stateKey, options, searchable }) {
+        const mount = document.getElementById(mountId);
+        mount.className = "ms-root";
+
+        mount.innerHTML = `
+          <label class="field-label">${escapeHTML(label)}</label>
+          <button type="button" class="ms-trigger" aria-expanded="false">
+            <span class="ms-text">${escapeHTML(allLabel)}</span>
+            <span style="display:flex;align-items:center;gap:6px;flex-shrink:0;">
+              <span class="ms-badge" style="display:none;">0</span>
+              <svg width="14" height="14" fill="none" stroke="currentColor" stroke-width="2.2" viewBox="0 0 24 24">
+                <path stroke-linecap="round" stroke-linejoin="round" d="M19 9l-7 7-7-7" />
+              </svg>
+            </span>
+          </button>
+          <div class="ms-panel" role="listbox" aria-multiselectable="true">
+            ${searchable ? `
+              <div class="ms-search-box">
+                <input type="text" class="ms-search-input" placeholder="Filter ${escapeHTML(label.toLowerCase())}..." />
+              </div>
+            ` : ""}
+            <div class="ms-actions">
+              <button type="button" class="ms-action-btn" data-act="all">Select All</button>
+              <button type="button" class="ms-action-btn muted" data-act="clear">Clear</button>
+            </div>
+            <div class="ms-options"></div>
+          </div>
+        `;
+
+        const trigger = mount.querySelector(".ms-trigger");
+        const textEl = mount.querySelector(".ms-text");
+        const badgeEl = mount.querySelector(".ms-badge");
+        const panel = mount.querySelector(".ms-panel");
+        const searchInput = mount.querySelector(".ms-search-input");
+        const optionsBox = mount.querySelector(".ms-options");
+        const set = state[stateKey];
+
+        function syncTrigger() {
+          const count = set.size;
+          if (count === 0) {
+            textEl.textContent = allLabel;
+            badgeEl.style.display = "none";
+            trigger.classList.remove("has-selection");
+          } else if (count === 1) {
+            const val = [...set][0];
+            const found = options.find(o => o.value === val);
+            textEl.textContent = found ? found.label : val;
+            badgeEl.textContent = "1";
+            badgeEl.style.display = "inline-block";
+            trigger.classList.add("has-selection");
+          } else {
+            textEl.textContent = `${count} selected`;
+            badgeEl.textContent = String(count);
+            badgeEl.style.display = "inline-block";
+            trigger.classList.add("has-selection");
+          }
+        }
+
+        function renderOptions() {
+          const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+          const list = options.filter(o =>
+            o.label.toLowerCase().includes(q) || o.value.toLowerCase().includes(q)
+          );
+
+          if (!list.length) {
+            optionsBox.innerHTML = `<div class="muted" style="padding:8px;">No matches</div>`;
+            return;
+          }
+
+          optionsBox.innerHTML = list.map(o => {
+            const checked = set.has(o.value);
+            return `
+              <label class="ms-option ${checked ? "checked" : ""}">
+                <input type="checkbox" value="${escapeHTML(o.value)}" ${checked ? "checked" : ""} />
+                <span style="overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHTML(o.label)}">${escapeHTML(o.label)}</span>
+              </label>
+            `;
+          }).join("");
+
+          optionsBox.querySelectorAll('input[type="checkbox"]').forEach(cb => {
+            cb.addEventListener("change", () => {
+              if (cb.checked) set.add(cb.value);
+              else set.delete(cb.value);
+              syncTrigger();
+              renderOptions();
+              syncQuickToggleUI();
+              renderAll();
+            });
+          });
+        }
+
+        function close() {
+          panel.classList.remove("open");
+          trigger.setAttribute("aria-expanded", "false");
+        }
+
+        trigger.addEventListener("click", (e) => {
+          e.stopPropagation();
+          const willOpen = !panel.classList.contains("open");
+          dropdowns.forEach(d => d.close());
+          if (willOpen) {
+            panel.classList.add("open");
+            trigger.setAttribute("aria-expanded", "true");
+            renderOptions();
+            if (searchInput) setTimeout(() => searchInput.focus(), 0);
+          }
+        });
+
+        panel.addEventListener("click", (e) => e.stopPropagation());
+
+        if (searchInput) {
+          searchInput.addEventListener("input", renderOptions);
+        }
+
+        mount.querySelector('[data-act="all"]').addEventListener("click", () => {
+          const q = searchInput ? searchInput.value.trim().toLowerCase() : "";
+          options
+            .filter(o => !q || o.label.toLowerCase().includes(q) || o.value.toLowerCase().includes(q))
+            .forEach(o => set.add(o.value));
+          syncTrigger();
+          renderOptions();
+          syncQuickToggleUI();
+          renderAll();
+        });
+
+        mount.querySelector('[data-act="clear"]').addEventListener("click", () => {
+          set.clear();
+          syncTrigger();
+          renderOptions();
+          syncQuickToggleUI();
+          renderAll();
+        });
+
+        syncTrigger();
+        renderOptions();
+
+        const api = {
+          close,
+          sync: () => {
+            syncTrigger();
+            renderOptions();
+          }
+        };
+        dropdowns.push(api);
+        return api;
+      }
+
+      function initDropdowns() {
+        const insurers = [...new Set(POLICIES.map(p => p.insurer))].sort();
+        const clients = [...new Set(POLICIES.map(p => p.insured))].sort();
+        const types = ["Fire", "Burglary", "Package", "Marine", "WC"];
+        const statuses = ["Active", "Expired", "Upcoming"];
+
+        createMultiSelect({
+          mountId: "msInsurer",
+          label: "Insurance Company",
+          allLabel: "All Insurers",
+          stateKey: "insurer",
+          options: insurers.map(v => ({ value: v, label: shortenInsurer(v) })),
+          searchable: true
+        });
+
+        createMultiSelect({
+          mountId: "msClient",
+          label: "Client Name",
+          allLabel: "All Clients",
+          stateKey: "client",
+          options: clients.map(v => ({ value: v, label: v })),
+          searchable: true
+        });
+
+        createMultiSelect({
+          mountId: "msType",
+          label: "Policy Type",
+          allLabel: "All Types",
+          stateKey: "type",
+          options: types.map(v => ({ value: v, label: v })),
+          searchable: false
+        });
+
+        createMultiSelect({
+          mountId: "msStatus",
+          label: "Validity",
+          allLabel: "All Statuses",
+          stateKey: "status",
+          options: statuses.map(v => ({ value: v, label: v })),
+          searchable: false
+        });
+      }
+
+      // =====================================================================
+      // 4. FILTERING, SORTING & QUICK TOGGLE
+      // =====================================================================
+      function getFilteredPolicies() {
+        const q = state.search.trim().toLowerCase();
+        const rows = POLICIES.filter(p => {
+          if (state.insurer.size && !state.insurer.has(p.insurer)) return false;
+          if (state.client.size && !state.client.has(p.insured)) return false;
+          if (state.type.size && !state.type.has(p.type)) return false;
+          if (state.status.size && !state.status.has(p.validity)) return false;
+          if (q) {
+            const hay = `${p.insured} ${p.policyNo} ${p.location} ${p.occupancy} ${p.notes} ${p.insurer} ${p.type}`.toLowerCase();
+            if (!hay.includes(q)) return false;
+          }
+          return true;
+        });
+
+        const dir = state.sortDir === "asc" ? 1 : -1;
+        rows.sort((a, b) => {
+          const k = state.sortKey;
+          if (k === "sr") return (a.sr - b.sr) * dir;
+          if (k === "totalSI") return ((a.totalSI ?? -1) - (b.totalSI ?? -1)) * dir;
+          if (k === "startDate") return (a.startUTC - b.startUTC) * dir;
+          return String(a[k] || "").localeCompare(String(b[k] || "")) * dir;
+        });
+
+        return rows;
+      }
+
+      function syncQuickToggleUI() {
+        const btns = document.querySelectorAll(".header-actions .toggle-btn");
+        let mode = "all";
+        if (state.status.size === 1 && state.status.has("Active")) mode = "Active";
+        else if (state.status.size === 1 && state.status.has("Expired")) mode = "Expired";
+        btns.forEach(b => b.classList.toggle("active", b.dataset.quick === mode));
+      }
+
+      // =====================================================================
+      // 5. INLINE SVG CHARTS (ZERO EXTERNAL DEPENDENCIES)
+      // =====================================================================
+      function renderBarChart(containerId, items, colorFn, valueFormatter) {
+        const el = document.getElementById(containerId);
+        if (!items.length) {
+          el.innerHTML = `<div class="muted" style="padding:36px 0;text-align:center;">No data for current filter</div>`;
+          return;
+        }
+        const maxVal = Math.max(...items.map(i => i.value), 1);
+
+        el.innerHTML = items.map(item => {
+          const pct = Math.max(2, (item.value / maxVal) * 100);
+          const color = typeof colorFn === "function" ? colorFn(item) : colorFn;
+          return `
+            <div style="margin-bottom:11px;">
+              <div style="display:flex;justify-content:space-between;gap:10px;font-size:12.5px;margin-bottom:4px;">
+                <span style="font-weight:600;color:#1e293b;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;" title="${escapeHTML(item.label)}">${escapeHTML(item.label)}</span>
+                <span style="font-weight:700;color:#0f172a;white-space:nowrap;">${escapeHTML(valueFormatter(item.value))}</span>
+              </div>
+              <svg width="100%" height="12" viewBox="0 0 400 12" preserveAspectRatio="none" style="display:block;border-radius:999px;background:#f1f5f9;">
+                <rect x="0" y="0" width="${(pct * 4).toFixed(2)}" height="12" rx="6" fill="${color}" />
+              </svg>
+            </div>
+          `;
+        }).join("");
+      }
+
+      function renderDonutChart(containerId, items) {
+        const el = document.getElementById(containerId);
+        const total = items.reduce((s, i) => s + i.value, 0);
+        if (!total) {
+          el.innerHTML = `<div class="muted" style="padding:36px 0;text-align:center;">No data for current filter</div>`;
+          return;
+        }
+
+        const r = 56;
+        const c = 2 * Math.PI * r;
+        let offset = 0;
+
+        const circles = items.map(item => {
+          const frac = item.value / total;
+          const dash = frac * c;
+          const circle = `<circle cx="75" cy="75" r="${r}" fill="none" stroke="${item.color}" stroke-width="20" stroke-dasharray="${dash.toFixed(2)} ${c.toFixed(2)}" stroke-dashoffset="${(-offset).toFixed(2)}" transform="rotate(-90 75 75)" />`;
+          offset += dash;
+          return circle;
+        }).join("");
+
+        const legend = items.map(item => {
+          const pct = ((item.value / total) * 100).toFixed(0);
+          return `
+            <div style="display:flex;align-items:center;justify-content:space-between;gap:10px;font-size:12.5px;padding:4px 0;">
+              <span style="display:flex;align-items:center;gap:8px;font-weight:600;color:#334155;">
+                <span style="width:10px;height:10px;border-radius:999px;background:${item.color};display:inline-block;"></span>
+                ${escapeHTML(item.label)}
+              </span>
+              <span style="font-weight:700;color:#0f172a;">${item.value} (${pct}%)</span>
+            </div>
+          `;
+        }).join("");
+
+        el.innerHTML = `
+          <div style="display:flex;flex-wrap:wrap;align-items:center;gap:20px;">
+            <svg width="150" height="150" viewBox="0 0 150 150" style="flex-shrink:0;">
+              <circle cx="75" cy="75" r="${r}" fill="none" stroke="#e2e8f0" stroke-width="20" />
+              ${circles}
+              <text x="75" y="72" text-anchor="middle" font-size="20" font-weight="800" fill="#0f172a">${total}</text>
+              <text x="75" y="90" text-anchor="middle" font-size="10" font-weight="600" fill="#64748b">POLICIES</text>
+            </svg>
+            <div style="flex:1;min-width:160px;">${legend}</div>
+          </div>
+        `;
+      }
+
+      // =====================================================================
+      // 6. RENDERING KPIs, CHIPS, CHARTS & TABLE
+      // =====================================================================
+      function renderChips() {
+        const wrap = document.getElementById("activeChips");
+        const chips = [];
+        state.insurer.forEach(v => chips.push({ key: "insurer", val: v, text: `Insurer: ${shortenInsurer(v)}` }));
+        state.client.forEach(v => chips.push({ key: "client", val: v, text: `Client: ${v}` }));
+        state.type.forEach(v => chips.push({ key: "type", val: v, text: `Type: ${v}` }));
+        state.status.forEach(v => chips.push({ key: "status", val: v, text: `Validity: ${v}` }));
+
+        wrap.innerHTML = chips.map(c =>
+          `<button type="button" class="chip" data-k="${escapeHTML(c.key)}" data-v="${escapeHTML(c.val)}">${escapeHTML(c.text)} &times;</button>`
+        ).join("");
+
+        wrap.querySelectorAll(".chip").forEach(btn => {
+          btn.addEventListener("click", () => {
+            state[btn.dataset.k].delete(btn.dataset.v);
+            dropdowns.forEach(d => d.sync());
+            syncQuickToggleUI();
+            renderAll();
+          });
+        });
+      }
+
+      function renderKPIs(rows) {
+        const totalSI = rows.reduce((s, p) => s + (p.totalSI || 0), 0);
+        const activeCount = rows.filter(p => p.validity === "Active").length;
+        const expiredCount = rows.filter(p => p.validity === "Expired").length;
+        const missingSI = rows.filter(p => p.totalSI == null).length;
+        const uniqueClients = new Set(rows.map(p => p.insured)).size;
+        const uniqueInsurers = new Set(rows.map(p => p.insurer)).size;
+
+        document.getElementById("kpiTotalSI").textContent = formatINRShort(totalSI);
+        document.getElementById("kpiTotalSISub").textContent = formatINRFull(totalSI);
+        document.getElementById("kpiActive").textContent = String(activeCount);
+        document.getElementById("kpiExpired").textContent = String(expiredCount);
+        document.getElementById("kpiMissingSI").textContent = String(missingSI);
+        document.getElementById("kpiClients").textContent = String(uniqueClients);
+        document.getElementById("kpiInsurersSub").textContent = `${uniqueInsurers} insurer${uniqueInsurers === 1 ? "" : "s"}`;
+      }
+
+      function renderCharts(rows) {
+        // 1. Insurer SI
+        const insurerMap = new Map();
+        rows.forEach(p => {
+          const k = shortenInsurer(p.insurer);
+          insurerMap.set(k, (insurerMap.get(k) || 0) + (p.totalSI || 0));
+        });
+        const insurerItems = [...insurerMap.entries()]
+          .map(([label, value]) => ({ label, value }))
+          .sort((a, b) => b.value - a.value);
+        renderBarChart("chartInsurer", insurerItems, "#4f46e5", formatINRShort);
+
+        // 2. Policy Type
+        const typeColors = {
+          Fire: "#4f46e5",
+          Burglary: "#d97706",
+          Package: "#0284c7",
+          Marine: "#059669",
+          WC: "#7c3aed"
+        };
+        const typeMap = new Map();
+        rows.forEach(p => {
+          const inc = state.typeMetric === "si" ? (p.totalSI || 0) : 1;
+          typeMap.set(p.type, (typeMap.get(p.type) || 0) + inc);
+        });
+        const typeItems = [...typeMap.entries()]
+          .map(([label, value]) => ({ label, value }))
+          .sort((a, b) => b.value - a.value);
+        renderBarChart(
+          "chartType",
+          typeItems,
+          item => typeColors[item.label] || "#64748b",
+          state.typeMetric === "si" ? formatINRShort : v => `${v} policies`
+        );
+
+        // 3. Coverage Components
+        const bld = rows.reduce((s, p) => s + (p.buildingSI || 0), 0);
+        const mac = rows.reduce((s, p) => s + (p.machinerySI || 0), 0);
+        const stk = rows.reduce((s, p) => s + (p.stocksSI || 0), 0);
+        renderBarChart(
+          "chartCoverage",
+          [
+            { label: "Stocks SI", value: stk, color: "#059669" },
+            { label: "Building SI", value: bld, color: "#0284c7" },
+            { label: "Plant & Machinery SI", value: mac, color: "#d97706" }
+          ],
+          item => item.color,
+          formatINRShort
+        );
+
+        // 4. Validity Donut
+        const statusCounts = { Active: 0, Expired: 0, Upcoming: 0 };
+        rows.forEach(p => { statusCounts[p.validity] = (statusCounts[p.validity] || 0) + 1; });
+        renderDonutChart("chartStatus", [
+          { label: "Active", value: statusCounts.Active, color: "#059669" },
+          { label: "Expired", value: statusCounts.Expired, color: "#dc2626" },
+          { label: "Upcoming", value: statusCounts.Upcoming, color: "#0284c7" }
+        ]);
+      }
+
+      function renderTable(rows) {
+        const tbody = document.getElementById("registerBody");
+        document.getElementById("filterCountText").innerHTML =
+          `Showing <strong>${rows.length}</strong> of ${POLICIES.length} policies`;
+        document.getElementById("tableCountLabel").textContent =
+          `${rows.length} record${rows.length === 1 ? "" : "s"}`;
+
+        if (!rows.length) {
+          tbody.innerHTML = `<tr><td colspan="10" style="text-align:center;padding:32px;color:#64748b;">No policies match the selected filters.</td></tr>`;
+          return;
+        }
+
+        const badgeClass = {
+          Fire: "badge-fire",
+          Burglary: "badge-burglary",
+          Package: "badge-package",
+          Marine: "badge-marine",
+          WC: "badge-wc"
+        };
+
+        const statusClass = {
+          Active: "status-active",
+          Expired: "status-expired",
+          Upcoming: "status-upcoming"
+        };
+
+        tbody.innerHTML = rows.map(p => `
+          <tr class="data-row" data-sr="${p.sr}">
+            <td class="mono">${p.sr}</td>
+            <td><strong>${escapeHTML(shortenInsurer(p.insurer))}</strong></td>
+            <td>${escapeHTML(p.insured)}</td>
+            <td class="mono">${escapeHTML(p.policyNo)}</td>
+            <td><span class="badge ${badgeClass[p.type] || ""}">${escapeHTML(p.type)}</span></td>
+            <td class="mono" style="white-space:nowrap;">${escapeHTML(p.startDate)} &rarr; ${escapeHTML(p.endDate)}</td>
+            <td><span class="badge ${statusClass[p.validity] || ""}">${escapeHTML(p.validity)}</span></td>
+            <td><div class="loc-cell" title="${escapeHTML(p.location)}">${escapeHTML(p.location)}</div></td>
+            <td class="num" style="white-space:nowrap;"><strong>${escapeHTML(formatINRShort(p.totalSI))}</strong></td>
+            <td><span class="badge" style="background:#fffbeb;color:#92400e;">${escapeHTML(p.status)}</span></td>
+          </tr>
+        `).join("");
+
+        tbody.querySelectorAll("tr.data-row").forEach(tr => {
+          tr.addEventListener("click", () => {
+            const sr = Number(tr.dataset.sr);
+            const pol = POLICIES.find(x => x.sr === sr);
+            if (pol) openDrawer(pol);
+          });
+        });
+      }
+
+      function renderAll() {
+        const rows = getFilteredPolicies();
+        renderChips();
+        renderKPIs(rows);
+        renderCharts(rows);
+        renderTable(rows);
+      }
+
+      // =====================================================================
+      // 7. DRAWER & CSV EXPORT
+      // =====================================================================
+      function openDrawer(p) {
+        document.getElementById("drawerMeta").textContent = `Policy #${p.sr} · ${p.policyNo}`;
+        document.getElementById("drawerTitle").textContent = p.insured;
+        document.getElementById("drawerBody").innerHTML = `
+          <div class="detail-grid">
+            <div class="detail-box">
+              <div class="detail-label">Insurance Company</div>
+              <div class="detail-val">${escapeHTML(p.insurer)}</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-label">Policy Type</div>
+              <div class="detail-val">${escapeHTML(p.type)}</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-label">Policy Period</div>
+              <div class="detail-val">${escapeHTML(p.startDate)} to ${escapeHTML(p.endDate)}</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-label">Validity (vs ${REF_DATE})</div>
+              <div class="detail-val">${escapeHTML(p.validity)}</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-label">Total Sum Insured</div>
+              <div class="detail-val">${escapeHTML(formatINRFull(p.totalSI))}</div>
+            </div>
+            <div class="detail-box">
+              <div class="detail-label">Review Status</div>
+              <div class="detail-val">${escapeHTML(p.status)}</div>
+            </div>
+            <div class="detail-box full">
+              <div class="detail-label">Sum Insured Breakdown</div>
+              <div class="detail-val">${escapeHTML(p.siText)}</div>
+            </div>
+            <div class="detail-box full">
+              <div class="detail-label">Risk Location</div>
+              <div class="detail-val">${escapeHTML(p.location)}</div>
+            </div>
+            <div class="detail-box full">
+              <div class="detail-label">Occupancy</div>
+              <div class="detail-val">${escapeHTML(p.occupancy)}</div>
+            </div>
+            <div class="detail-box full">
+              <div class="detail-label">Notes</div>
+              <div class="detail-val">${escapeHTML(p.notes || "—")}</div>
+            </div>
+          </div>
+        `;
+        document.getElementById("drawerBackdrop").classList.add("open");
+        document.getElementById("drawer").classList.add("open");
+      }
+
+      function closeDrawer() {
+        document.getElementById("drawerBackdrop").classList.remove("open");
+        document.getElementById("drawer").classList.remove("open");
+      }
+
+      function exportCSV() {
+        const rows = getFilteredPolicies();
+        const headers = [
+          "Sr", "Insurance Company", "Client Name", "Policy No", "Type",
+          "Start Date", "End Date", "Validity", "Risk Location", "Occupancy",
+          "Building SI", "Machinery SI", "Stocks SI", "Total SI", "Status", "Notes"
+        ];
+        const esc = v => `"${String(v ?? "").replace(/"/g, '""')}"`;
+        const lines = [
+          headers.map(esc).join(","),
+          ...rows.map(p => [
+            p.sr, p.insurer, p.insured, p.policyNo, p.type,
+            p.startDate, p.endDate, p.validity, p.location, p.occupancy,
+            p.buildingSI ?? "", p.machinerySI ?? "", p.stocksSI ?? "", p.totalSI ?? "",
+            p.status, p.notes
+          ].map(esc).join(","))
+        ];
+
+        const blob = new Blob([lines.join("\n")], { type: "text/csv;charset=utf-8;" });
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement("a");
+        a.href = url;
+        a.download = `insurance_portfolio_${REF_DATE}.csv`;
+        document.body.appendChild(a);
+        a.click();
+        a.remove();
+        URL.revokeObjectURL(url);
+        showToast(`Exported ${rows.length} policies to CSV`);
+      }
+
+      // =====================================================================
+      // 8. INITIALIZATION
+      // =====================================================================
+      document.addEventListener("DOMContentLoaded", () => {
+        initDropdowns();
+
+        document.getElementById("searchInput").addEventListener("input", (e) => {
+          state.search = e.target.value;
+          renderAll();
+        });
+
+        document.querySelectorAll(".header-actions .toggle-btn").forEach(btn => {
+          btn.addEventListener("click", () => {
+            const mode = btn.dataset.quick;
+            state.status.clear();
+            if (mode === "Active") state.status.add("Active");
+            else if (mode === "Expired") state.status.add("Expired");
+            dropdowns.forEach(d => d.sync());
+            syncQuickToggleUI();
+            renderAll();
+          });
+        });
+
+        document.getElementById("typeMetricSI").addEventListener("click", () => {
+          state.typeMetric = "si";
+          document.getElementById("typeMetricSI").classList.add("active");
+          document.getElementById("typeMetricCount").classList.remove("active");
+          renderAll();
+        });
+
+        document.getElementById("typeMetricCount").addEventListener("click", () => {
+          state.typeMetric = "count";
+          document.getElementById("typeMetricCount").classList.add("active");
+          document.getElementById("typeMetricSI").classList.remove("active");
+          renderAll();
+        });
+
+        document.getElementById("resetBtn").addEventListener("click", () => {
+          state.search = "";
+          state.insurer.clear();
+          state.client.clear();
+          state.type.clear();
+          state.status.clear();
+          state.sortKey = "sr";
+          state.sortDir = "asc";
+          document.getElementById("searchInput").value = "";
+          dropdowns.forEach(d => d.sync());
+          syncQuickToggleUI();
+          renderAll();
+          showToast("Filters reset");
+        });
+
+        document.querySelectorAll("th.sortable").forEach(th => {
+          th.addEventListener("click", () => {
+            const key = th.dataset.sort;
+            if (state.sortKey === key) {
+              state.sortDir = state.sortDir === "asc" ? "desc" : "asc";
+            } else {
+              state.sortKey = key;
+              state.sortDir = "asc";
+            }
+            renderAll();
+          });
+        });
+
+        document.getElementById("exportCsvBtn").addEventListener("click", exportCSV);
+        document.getElementById("drawerCloseBtn").addEventListener("click", closeDrawer);
+        document.getElementById("drawerBackdrop").addEventListener("click", closeDrawer);
+
+        document.addEventListener("click", () => dropdowns.forEach(d => d.close()));
+        document.addEventListener("keydown", (e) => {
+          if (e.key === "Escape") {
+            dropdowns.forEach(d => d.close());
+            closeDrawer();
+          }
+        });
+
+        renderAll();
+      });
+    })();
+  </script>
+</body>
+</html>
